@@ -1,0 +1,47 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { render, type RenderOptions, type RenderResult } from '@testing-library/react-native';
+import type { ReactElement, ReactNode } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { I18nProvider } from '@/i18n/I18nProvider';
+import { SettingsProvider } from '@/settings/SettingsProvider';
+import { type AppSettings, SETTINGS_STORAGE_KEY } from '@/storage/settings';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+
+export const FR_SETTINGS: AppSettings = {
+  language: 'fr',
+  languageChosen: true,
+  onboardingSeen: true,
+  themePreference: 'light',
+};
+
+export const AR_SETTINGS: AppSettings = {
+  language: 'ar',
+  languageChosen: true,
+  onboardingSeen: true,
+  themePreference: 'light',
+};
+
+/** Écrit des réglages dans le stockage mocké avant le montage des providers. */
+export async function seedSettings(settings: Partial<AppSettings> & Pick<AppSettings, 'language'>) {
+  await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ ...FR_SETTINGS, ...settings }));
+}
+
+export function AppProviders({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaProvider>
+      <SettingsProvider>
+        <I18nProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </I18nProvider>
+      </SettingsProvider>
+    </SafeAreaProvider>
+  );
+}
+
+export function renderWithProviders(
+  ui: ReactElement,
+  options?: Omit<RenderOptions, 'wrapper'>,
+): Promise<RenderResult> {
+  return render(ui, { wrapper: AppProviders, ...options });
+}

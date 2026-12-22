@@ -1,10 +1,10 @@
 /**
  * Contrats de données RADIO IQRA BF — dérivés exclusivement des réponses réelles
- * AzuraCast/AzuraCast-like capturées le 22/12/2026 dans docs/evidence/.
+ * AzuraCast capturées le 22/12/2026 dans docs/evidence/ (preuves brutes conservées).
  *
- * Source de vérité temporaire de la phase 1 (audit). À déplacer dans `src/api/`
- * lors de l'initialisation du projet Expo, sans modifier les schémas avant
- * revalidation sur une réponse réelle.
+ * Source de vérité de l'application (déplacée depuis docs/contracts en phase 2).
+ * Validés par __tests__/api-contracts.test.ts — ne modifier les schémas qu'après
+ * revalidation sur une réponse réelle de la station 524.
  */
 import { z } from 'zod';
 

@@ -1,14 +1,14 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — fin de la phase 1 (audit), **validation utilisateur en attente**.
+Dernière mise à jour : 22/12/2026 — fin de la **phase 2** (initialisation Expo, design system natif, i18n, thèmes, navigation). Phase 1 validée par l'utilisateur.
 
 ## Vue d'ensemble
 
 | Phase | Contenu | Statut | Validation |
 |---|---|---|---|
-| 1 | Audit, documentation, appels API réels, preuves, contrats Types/Zod, `PLAN.md` | **Livré — en attente de validation** | Gate avant phase 2 |
-| 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | À venir | — |
+| 1 | Audit, documentation, appels API réels, preuves, contrats Types/Zod, `PLAN.md` | **Livrée — validée** | Gate phase 2 levé |
+| 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | **Livrée — recette visuelle sur appareil NON TESTÉE** | — |
 | 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | À venir | — |
 | 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | À venir | — |
 | 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | À venir | — |
@@ -29,10 +29,6 @@ Dernière mise à jour : 22/12/2026 — fin de la phase 1 (audit), **validation 
 - Rédaction de `PLAN.md`, `BLOCAGES.md`, `docs/evidence/README.md`, `SUIVI.md`.
 
 ### Vérifications exécutées
-
-Aucun projet applicatif n'est encore initialisé (gate de validation) : `tsc`, lint, tests et `expo-doctor` côté application seront exécutés à partir de la phase 2.
-
-Contrôle isolé des contrats (copie temporaire dans `%TEMP%\iqra-contract-check`, Node v26.14.0, Zod 4.6.7, TypeScript `tsc --noEmit` strict + `noUncheckedIndexedAccess`) :
 
 ```text
 --- tsc --noEmit
@@ -56,13 +52,58 @@ node_exit=0
 - `GET` art on-demand avec `-L` → `302` puis `200`, `image/png`, 1 011 512 octets.
 - DNS `radioiqraburkina.com` et `www.radioiqraburkina.com` → **NXDOMAIN**.
 
-### Non testé à ce stade
+## Phase 2 — initialisation Expo et design system natif (22/12/2026)
 
-- Tout comportement applicatif (aucun code d'application).
-- Audio en arrière-plan, écran verrouillé, permissions, notifications, capteurs, téléphone réel.
-- Builds EAS/APK/AAB (comptes absents).
+### Fait
+
+- Projet Expo SDK 58.1.4 (`react-native` 0.88.2, `react` 19.3.0, `expo-router` ~58.1.1, TypeScript 6.0.3) dans `radio-iqra-bf-app/` ; dépendances installées via `npx expo install` (`expo-audio`, `expo-location`, `expo-notifications`, `expo-file-system`, `expo-localization`, `expo-network`, `expo-font`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-asset` ajouté après `expo-doctor`, `react-native-svg`, `react-native-safe-area-context`, `react-native-screens`, `react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets`, AsyncStorage, `expo-constants`, `expo-linking`, `expo-dev-client`, `expo-updates`, `expo-symbols`, `@expo/ui`, `@expo/metro-runtime`, `react-native-web`, `react-dom`, `adhan`, `zod`).
+- `app.json` : nom, slug `radio-iqra-bf`, scheme `radioiqrab`, icône/icône adaptative/splash + notification provisoires, `UIBackgroundModes: ["audio"]`, permissions Android `SCHEDULE_EXACT_ALARM`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` ; plugins `expo-router`, `expo-splash-screen`, `expo-font`, `expo-asset`, `expo-localization` (RTL supporté, locales fr/ar), `expo-audio` (lecture arrière-plan, sans micro), `expo-location`, `expo-notifications` (canal `prayer-alerts`, icône blanche 96 px), `expo-status-bar`, `expo-updates` ; `extra.eas.projectId: null` (B-09).
+- Retraits imposés par le schéma Expo SDK 58 : `newArchEnabled` et `android.edgeToEdgeEnabled` (n'existent plus dans le schéma ; nouvelle architecture par défaut).
+- Outillage : `tsconfig.json` strict (`noUncheckedIndexedAccess`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, alias `@/*` → `src/*`), `eslint.config.js` (flat config `eslint-config-expo`), `jest.config.js` (`jest-expo`, `testMatch` `.test.ts(x)`, mapping `@/`), `jest.setup.ts` (mocks officiels AsyncStorage et safe-area-context).
+- Polices locales embarquées (aucun CDN) : Crimson Pro 600/700, PT Sans 400/700, Amiri 400/700 + licences OFL ; Material Symbols Outlined sous-ensemblé à 138 icônes (`assets/fonts/MaterialSymbolsOutlined.ttf`, 189 940 octets) généré par `scripts/build-icons.py` → `src/ui/icon-codepoints.ts` (source TTF 10,7 Mo supprimée).
+- Visuels provisoires neutres générés par `scripts/build-provisional-assets.py` (Pillow) : `assets/images/icon.png`, `adaptive-icon.png`, `splash-icon.png`, `notification-icon.png` — mot-symbole typographique « IQRA / RADIO BF » + motif octogonal doré, aucun emblème inventé (B-03, B-13).
+- Tokens (`src/theme/tokens.ts`) : palette claire/sombre (`#073D32`, `#101C19`, `#C9A44C`, `#F5F4EF`, rouge direct `#BA1A1A`), typographie FR (Crimson Pro / PT Sans) et AR (Amiri), espacements 4/8/12/16/24/32, rayons 6/10/12/16/20/9999, cibles 48 px, onglets 64 px, mini-lecteur 64 px, dégagement bas 144 px, durées de mouvement.
+- Providers : `SettingsProvider` (AsyncStorage `iqra.settings.v1` versionné Zod, hydratation unique, erreurs de stockage signalées sans blocage), `ThemeProvider` (Système/Clair/Sombre, `SystemUI.setBackgroundColorAsync`), `I18nProvider` (FR/AR, `t()` avec interpolation, `setLanguage` avec options `markChosen`/`applyDirection`, échec de sauvegarde sans changement d'état), `direction.ts` (`reloadAppAsync('language-direction')` avec repli `DevSettings.reload` et garde-fou anti-boucle par langue `iqra.directionGuard.v1`).
+- Design system natif (`src/ui/`) : `AppText`, `Icon` (miroir RTL des flèches/chevrons uniquement), `Button` (5 variantes, 48/56 px, chargement/disabled accessibles), `IconButton` (48×48, libellé obligatoire), `Card`, `StateView` (chargement/vide/erreur/hors ligne/info), `TextField` (libellé, aide, erreur, focus, RTL), `SegmentedControl`, `ListItem`, `Badge`, `Divider`, `Skeleton`, `Motif` (SVG octogonal décoratif), `BrandMark` (mot-symbole typographique provisoire « اقرأ »), `Screen`, `TabHeader`, `DetailHeader` (retour RTL), `AppTabBar` (5 onglets localisés, état sélectionné, 64 px), `useReduceMotion`.
+- i18n : dictionnaires FR et AR complets pour les 20 écrans (mêmes clés, test d'égalité), détection langue appareil, formats interpolés.
+- Navigation Expo Router : `app/_layout.tsx` (SafeAreaProvider > SettingsProvider > I18nProvider > ThemeProvider, `useFonts` locales + splash contrôlé, Stack racine, `StatusBar` réelle, direction racine de secours) ; `app/index.tsx` (bootstrap vers `/bienvenue` ou `/direct`) ; `app/bienvenue.tsx` (02 complet : aperçu de langue sans rechargement, Passer, Commencer avec persistance et application du sens) ; `app/(tabs)/_layout.tsx` (Tabs JS `expo-router/js-tabs`, `anchor: 'direct'`, `backBehavior: 'initialRoute'`, garde d'onboarding, `AppTabBar`) ; onglets `direct`, `emissions`, `priere`, `qibla`, `plus` ; routes `player`, `emissions/[trackId]`, `emissions/recherche`, `emissions/favoris`, `priere/ville`, `priere/alertes`, `qibla/calibration`, `plus/contact`, `plus/a-propos`, `plus/parametres`, `plus/langue`, `plus/confidentialite`, `+not-found`. Les écrans 03–20 hors Bienvenue sont des **squelettes structurels sans contenu factice** (implémentation réelle aux phases 3–6).
+- Écart assumé par rapport au schéma §4.2 de `PLAN.md` : l'onglet Direct est `app/(tabs)/direct.tsx` (route `/direct`) et non `(tabs)/index.tsx`, car `app/index.tsx` occupe déjà la route `/`. Garde d'onboarding garantie sur `/direct` et les autres onglets.
+- Contrats API déplacés de `docs/contracts/api-contract.ts` vers `src/api/contracts.ts` (seule source de vérité) ; validation automatisée contre `docs/evidence/nowplaying-524.json` et `ondemand-524.json` dans `__tests__/api-contracts.test.ts` ; `docs/contracts/README.md` mis à jour.
+
+### Vérifications exécutées (22/12/2026)
+
+```text
+--- npx tsc --noEmit
+tsc_exit=0
+--- npm run lint
+> radio-iqra-bf-app@0.1.0 lint
+> eslint .
+lint_exit=0
+--- npx jest --ci
+Test Suites: 9 passed, 9 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        10.453 s
+--- npx expo-doctor --verbose
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+doctor_exit=0
+--- npx expo export --platform android (bundle Metro, sortie dans %TEMP%\opencode\iqra-export)
+Android Bundled 28229ms node_modules\expo-router\entry.js (1578 modules)
+› android bundles (1): _expo/static/js/android/entry-fde40b2cda7ba7552b1dd7adef082cb2.hbc (3.9MB)
+export_exit=0
+```
+
+Corrections issues de ces contrôles : `Tabs` n'accepte pas `initialRouteName` (remplacé par `unstable_settings.anchor` + `backBehavior: 'initialRoute'`) ; `eslint.config.js` simplifié (le plugin `@typescript-eslint` n'était pas résolu pour la règle `no-explicit-any`) ; retrait de `newArchEnabled` et `edgeToEdgeEnabled` ; ajout du peer dependency `expo-asset` requis par `expo-audio` ; `types: ["node"]` dans `tsconfig.json` pour le test contractuel lisant les preuves JSON.
+
+Couverture des tests (9 suites) : tokens clair/sombre et typographies FR/AR ; dictionnaires FR/AR (égalité des clés, aucune traduction vide, interpolation, langue appareil) ; réglages AsyncStorage (défauts, JSON corrompu, persistance, échec d'écriture) ; configuration station et contrôle d'hôte HTTPS ; direction RTL + rechargement contrôlé + garde-fou ; providers (hydratation, erreur de lecture/écriture, thème système/sombre, changement de langue) ; contrats API sur preuves réelles ; composants UI (textes, icônes, boutons, états, champ, segmented control, liste, carte, badge, en-tête, tab bar) ; navigation réelle via `expo-router/testing-library` (redirection racine, garde d'onboarding, navigation entre les 5 onglets, aperçu arabe sans rechargement, Commencer/Passer, route inconnue).
+
+### Non testé à ce stade (NON TESTÉ)
+
+- **Rendu visuel réel sur téléphone/émulateur** (polices, ombres, safe areas, clair/sombre, FR/AR RTL) : aucun appareil ni SDK Android/iOS sur le poste (B-12). Procédure : sur un poste avec Android Studio ou un téléphone avec Expo Go compatible SDK 58, lancer `npx expo start`, ouvrir sur l'appareil, puis : (1) premier lancement → écran Bienvenue, basculer FR/AR (aperçu immédiat), toucher Commencer ; (2) vérifier que l'onglet Direct s'affiche avec la barre de 5 onglets et que chaque onglet s'ouvre ; (3) forcer l'arabe puis tuer/relancer l'app → le bundle se recharge en RTL (flèches retour miroir, onglets inversés) ; (4) changer le thème système clair/sombre → surfaces et barre d'état suivent ; (5) revenir en français via Bienvenue ou réinstaller.
+- **Rechargement natif RTL (`reloadAppAsync`)** : testé uniquement par mocks Jest ; comportement réel sur appareil à confirmer (procédure ci-dessus).
+- **Audio, notifications, capteurs, builds EAS** : non implémentés à ce stade (phases 3, 5, 7).
 
 ### Prochaine étape
 
-1. Validation du présent plan par l'utilisateur.
-2. Phase 2 : initialisation Expo SDK 58 dans `radio-iqra-bf-app/`, `git init` (dépôt applicatif), installation via `npx expo install`, `npx expo-doctor`, design system natif.
+Phase 3 : client API + hooks `nowplaying`/`ondemand` (Zod depuis `src/api/contracts.ts`), `AudioProvider` unique `expo-audio` (HLS prioritaire, repli MP3, machine d'états, métadonnées écran verrouillé, arrière-plan), écrans 03 (6 états réels), 04 plein écran, 05 mini-lecteur global et badge EN DIRECT véridique ; puis test terrain Android obligatoire.
