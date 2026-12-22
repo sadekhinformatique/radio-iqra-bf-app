@@ -155,8 +155,15 @@ ou de fichier de credentials (déjà ignorés par `.gitignore`).
 
 - Workflow GitHub Actions `.github/workflows/android-apk.yml` → artefact
   `radio-iqra-bf-debug-apk` (APK debug installable, à récupérer dans l'onglet Actions).
-- Installation manuelle : autoriser « Installer des applications inconnues » pour le navigateur ou
-  le gestionnaire de fichiers, puis si Play Protect avertit, choisir « Installer quand même ».
+- **Statut actuel : aucun APK produit.** Les runners GitHub Actions ne s'acquièrent pas sur ce
+  compte (`runner_id 0`, échec immédiat même en dépôt public) et le téléchargement du SDK Android
+  local est trop lent depuis ce poste.
+- Voie restante recommandée : EAS Build avec un compte Expo gratuit
+  (`npx eas login`, puis `npx eas build --profile preview --platform android`), ou un poste avec
+  Android Studio (`npx expo run:android`).
+- Installation manuelle une fois l'APK obtenu : autoriser « Installer des applications inconnues »
+  pour le navigateur ou le gestionnaire de fichiers, puis si Play Protect avertit, choisir
+  « Installer quand même ».
 - Un APK debug n'est pas un livrable grand public : identifiant définitif, signature de release et
   tests sur appareil restent nécessaires (B-09/B-12).
 - iPhone : impossible par APK ; utiliser la PWA ou passer par l'App Store.

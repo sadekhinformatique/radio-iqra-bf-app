@@ -66,7 +66,7 @@ uniformément **NON TESTÉE** : aucun téléphone ni émulateur dans l'environne
 | Erreur | états d'erreur + réessayer | NON TESTÉ |
 | Hors ligne | cache catalogue, écoute locale, messages honnêtes | NON TESTÉ |
 | PWA (web) | export Metro web, manifeste, service worker, catalogue réel chargé dans le navigateur interne | Installation et rendu sur téléphone NON TESTÉS |
-| APK Android | workflow GitHub Actions préparé | Build et installation NON TESTÉS |
+| APK Android | workflow GitHub Actions préparé, runners indisponibles sur ce compte | Build et installation NON TESTÉS |
 
 ## 4. Contrôles exécutés
 
@@ -99,4 +99,4 @@ npx expo export --platform android → bundle Metro construit
   partage, 30 minutes en arrière-plan, mode avion, permissions) : **NON TESTÉ** B-12/B-14.
 - Dépôts GitHub publiés : source `https://github.com/sadekhinformatique/radio-iqra-bf-app`
   (public) et PWA `https://github.com/sadekhinformatique/radio-iqra-bf-pwa` (public, GitHub Pages).
-- APK Android : build cloud à exécuter, installation Play Protect à documenter sur téléphone.
+- APK Android : GitHub Actions n'acquiert aucun runner sur ce compte (même en public) ; le SDK local est trop lent à télécharger. Reste à faire via EAS Build (compte Expo) ou Android Studio. Installation Play Protect à documenter sur téléphone.

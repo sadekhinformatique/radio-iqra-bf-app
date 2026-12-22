@@ -62,8 +62,11 @@ Fournis par la radio ou ses ayants droit :
   expliquer à l'utilisateur comment autoriser l'installation. Un identifiant de package définitif
   et une signature de release sont requis avant toute distribution large.
 - L'iPhone n'installe pas d'APK : la PWA (ou l'App Store avec un compte Apple) est la seule option.
-- Le workflow GitHub Actions fournit un APK **debug** signé avec la clé de debug : bon pour tester,
-  pas pour une distribution durable.
+- Le workflow GitHub Actions est prêt, mais aucun runner ne s'acquiert sur ce compte GitHub
+  (`runner_id 0`), même avec un dépôt public ; le SDK Android local n'a pas pu être téléchargé à
+  une vitesse raisonnable. La production de l'APK reste donc à faire via EAS Build (compte Expo)
+  ou un poste disposant d'Android Studio.
+- Un APK debug serait signé avec la clé de debug : bon pour tester, pas pour une distribution durable.
 
 ## Environnement de développement
 
