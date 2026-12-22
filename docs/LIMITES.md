@@ -51,6 +51,7 @@ Fournis par la radio ou ses ayants droit :
   sur la ville choisie manuellement.
 - La lecture en arrière-plan dépend des optimisations de batterie du fabricant Android.
 - Aucun compte, aucune synchronisation entre appareils : favoris et téléchargements restent locaux.
+- Mises à jour OTA désactivées (`updates.enabled: false`) tant que le projet EAS et l'URL de mise à jour ne sont pas configurés (B-09). Le rechargement RTL utilise l'API native `reloadAppAsync` d'Expo modules, indépendante d'expo-updates.
 
 ## Environnement de développement
 

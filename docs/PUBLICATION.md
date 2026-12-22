@@ -10,7 +10,7 @@ Dernière mise à jour : 22/12/2026.
 
 | Élément | Valeur actuelle | À fournir |
 |---|---|---|
-| `android.package` | absent | ex. `bf.radioiqra.app` (décision client) |
+| `android.package` | provisoire : `com.anonymous.radioiqrabf` | identifiant définitif (ex. `bf.radioiqra.app`, décision client) |
 | `ios.bundleIdentifier` | absent | même identifiant inversé |
 | Compte Expo / projet EAS | `extra.eas.projectId: null` | compte Expo + `npx eas init` |
 | Google Play Console | — | compte développeur + fiche + clé de signature |
