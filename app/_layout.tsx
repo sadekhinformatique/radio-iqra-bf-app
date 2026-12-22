@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { I18nProvider, useI18n } from '@/i18n/I18nProvider';
@@ -33,8 +33,10 @@ export default function RootLayout() {
     }
   }, [fontError]);
 
-  if (!fontsReady) {
-    // Le splash natif couvre cet instant : aucun flash, aucune fausse barre d'état.
+  // Sur le web, les polices se chargent en arrière-plan : ne jamais laisser un écran
+  // blanc pendant le téléchargement (repli système puis remplacement automatique).
+  // Sur natif, le splash reste affiché jusqu'à ce que les polices soient prêtes.
+  if (!fontsReady && Platform.OS !== 'web') {
     return null;
   }
 

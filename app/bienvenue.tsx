@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { I18nManager, Pressable, ScrollView, View } from 'react-native';
@@ -23,7 +23,7 @@ const LANGUAGE_OPTIONS: readonly Language[] = ['fr', 'ar'];
 export default function WelcomeScreen() {
   const { colors, scheme } = useTheme();
   const { language, t, setLanguage } = useI18n();
-  const { updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettings();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState<BusyState>(null);
   const [saveError, setSaveError] = useState(false);
@@ -55,6 +55,10 @@ export default function WelcomeScreen() {
     await applyLanguageDirection(language, I18nManager.isRTL);
     router.replace('/direct');
   };
+
+  // Si l'onboarding est déjà terminé (y compris après un rechargement RTL déclenché
+  // pendant « Commencer »), ne jamais rester bloqué sur Bienvenue.
+  if (settings.onboardingSeen) return <Redirect href="/direct" />;
 
   const alternateLanguage: Language = language === 'fr' ? 'ar' : 'fr';
   const alternateLabel = language === 'fr' ? t('welcome.arabic') : t('welcome.french');
