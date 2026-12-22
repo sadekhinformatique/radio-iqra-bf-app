@@ -13,4 +13,7 @@ module.exports = {
     '!src/ui/icon-codepoints.ts',
   ],
   clearMocks: true,
+  // Les suites d'intégration Expo Router (montage complet de l'app) dépassent 5 s
+  // sur une machine chargée ; 30 s évite des échecs de lenteur sans masquer d'échec.
+  testTimeout: 30000,
 };

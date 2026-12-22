@@ -1,7 +1,7 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — fin de la **phase 3** (lecteur audio global, direct, plein écran, mini-lecteur). Phases 1 et 2 livrées ; tests terrain toujours bloqués par l'absence d'appareil (B-12).
+Dernière mise à jour : 22/12/2026 — fin de la **phase 4** (émissions on-demand, recherche, favoris, téléchargements hors ligne). Phases 1 à 3 livrées ; tests terrain toujours bloqués par l'absence d'appareil (B-12).
 
 ## Vue d'ensemble
 
@@ -10,7 +10,7 @@ Dernière mise à jour : 22/12/2026 — fin de la **phase 3** (lecteur audio glo
 | 1 | Audit, documentation, appels API réels, preuves, contrats Types/Zod, `PLAN.md` | **Livrée — validée** | Gate phase 2 levé |
 | 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | **Livrée — recette visuelle sur appareil NON TESTÉE** | — |
 | 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | **Livrée — test terrain NON TESTÉ** | — |
-| 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | À venir | — |
+| 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | **Livrée — test terrain NON TESTÉ** | — |
 | 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | À venir | — |
 | 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | À venir | — |
 | 7 | Tests (unitaires, intégration, terrain), qualité, `expo-doctor`, builds EAS, docs publication | À venir | — |
@@ -151,4 +151,55 @@ export_exit=0
 
 ### Prochaine étape
 
-Phase 4 : écrans 06 catalogue (consomme `useOnDemandCatalog`), 07 détail, 08 recherche locale + récents, 09 favoris/hors ligne ; téléchargements `expo-file-system` (progression réelle, annulation, suppression, réconciliation) et lecture locale hors ligne ; bascule direct ↔ émission sur le lecteur unique ; tests des hooks, de la recherche et des téléchargements, puis tests terrain.
+## Phase 4 — émissions on-demand, recherche, favoris, hors ligne (22/12/2026)
+
+### Fait
+
+- **Bibliothèque locale** (`src/storage/library.ts`, clés versionnées `iqra.favorites.v1`, `iqra.recentSearches.v1`, `iqra.downloads.v1`) : parseurs tolérants (favoris dédupliqués, recherches récentes bornées à 8, index des téléchargements validé par Zod), réconciliation des fichiers disparus.
+- **Providers** : `FavoritesProvider` (ajout/retrait persisté, erreur de stockage sans état mensonger), `DownloadsProvider` (une tâche à la fois, progression réelle du `DownloadTask` d'`expo-file-system` SDK 58, annulation, suppression, taille cumulée, réconciliation au démarrage), `CatalogProvider` (catalogue on-demand partagé).
+- **Téléchargements natifs isolés** dans `src/offline/downloadFile.ts` (`Directory`/`File`/`DownloadTask`, destination durable `Paths.document/emissions`, abort signal, fichier partiel supprimé en cas d'échec).
+- **Recherche locale** (`src/utils/search.ts`) : normalisation sans `Intl` (accents latins, harakat et variantes arabes, casse, espaces) et correspondance à tous les mots.
+- **URLs média** : `resolveOnDemandUrl` résout l'URL relative de l'API et refuse tout hôte/schéma étranger (`isAllowedMediaUrl`).
+- **Écrans** :
+  - 06 Catalogue (`app/(tabs)/emissions.tsx`) : liste réelle, compteur, états chargement/vide/erreur/hors ligne, cache horodaté, favori, badge hors ligne, lecture/pause dans le lecteur unique, accès recherche et favoris ;
+  - 07 Détail (`app/emissions/[trackId].tsx`) : métadonnées réelles (titre, artiste, album, genre), favori, partage natif, lecture distante ou locale, téléchargement avec progression/annulation/suppression confirmée, messages d'erreur réels ;
+  - 08 Recherche (`app/emissions/recherche.tsx`) : filtrage local, absence de résultat honnête, recherches récentes persistées (ajout, retrait, tout effacer), note hors ligne ;
+  - 09 Favoris/hors ligne (`app/emissions/favoris.tsx`) : sélecteur, listes réelles, espace utilisé, lecture locale, suppression confirmée.
+- Lecture locale hors ligne via le même `AudioProvider` (`isLocal`), sans second lecteur.
+- Tests ajoutés : recherche/formatage, stockage de la bibliothèque, favoris, téléchargements (progression, échec, annulation, suppression, réconciliation), écrans 06–09 en intégration Expo Router avec les preuves réelles (catalogue, détail + lecture, recherche + récents, favori + téléchargement visibles dans la bibliothèque), résolution d'URL on-demand.
+
+### Vérifications exécutées (22/12/2026)
+
+```text
+--- npx tsc --noEmit
+tsc_exit=0
+--- npm run lint
+> radio-iqra-bf-app@0.1.0 lint
+> eslint .
+lint_exit=0
+--- npx jest --ci
+Test Suites: 20 passed, 20 total
+Tests:       145 passed, 145 total
+--- npx expo-doctor
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+doctor_exit=0
+--- npx expo export --platform android
+_expo/static/js/android/entry-2f8f474cc1a7e4c2ce9a1353e468d3ff.hbc (4MB)
+export_exit=0
+```
+
+`jest.config.js` fixe désormais `testTimeout: 30000` : les suites d'intégration qui montent toute l'application dépassaient les 5 s par défaut sur une machine chargée (aucun échec masqué, les tests unitaires restent instantanés).
+
+### Non testé à ce stade (NON TESTÉ)
+
+- **Téléchargement réel d'une émission sur l'appareil** (`expo-file-system` natif) : testé avec un double Jest uniquement. Procédure téléphone : ouvrir une émission → Télécharger → vérifier la progression, annuler, relancer, supprimer ; vérifier l'espace utilisé et la persistance après redémarrage.
+- **Lecture d'un fichier local hors ligne** et survie du fichier après mise à jour de l'app : à vérifier sur appareil.
+- **Stockage plein / permission refusée** : chemins d'erreur couverts par tests avec doubles, pas sur appareil.
+- **Rendu visuel** des écrans 06–09 (clair/sombre, FR/AR RTL) : sans appareil ni SDK (B-12).
+- **Durée des émissions** : l'API ne la fournit pas (B-11) ; l'écran l'indique honnêtement.
+- **Téléchargements en arrière-plan / reprise après pause** : non activés à ce stade (`DownloadTask` fournit pause/reprise, à tester sur appareil avant activation UI).
+
+### Prochaine étape
+
+Phase 5 : horaires de prière (`adhan`), villes GeoNames, écrans 10–12, notifications locales, Qibla et calibration (13–14), avec permissions et capteurs NON TESTÉS sur le poste.

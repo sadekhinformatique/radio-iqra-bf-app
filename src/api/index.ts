@@ -23,6 +23,8 @@ export {
   type StationContextValue,
 } from './StationProvider';
 export { fetchNowPlaying, fetchOnDemand } from './stationApi';
+export { CatalogProvider, useCatalog } from './CatalogProvider';
+export { resolveOnDemandUrl } from './tracks';
 export {
   useOnDemandCatalog,
   type OnDemandCatalogValue,

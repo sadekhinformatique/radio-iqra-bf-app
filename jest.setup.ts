@@ -17,12 +17,17 @@ jest.mock('expo-network', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   require('./__tests__/fakes/expo-network'),
 );
+jest.mock('@/offline/downloadFile', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('./__tests__/fakes/download-file'),
+);
 
-// Aucun test ne touche le vrai réseau : l'API renvoie la preuve réelle enregistrée.
+// Aucun test ne touche le vrai réseau : l'API renvoie les preuves réelles enregistrées.
 // Les tests de la couche API remplacent cette fonction par leurs propres scénarios.
-global.fetch = jest.fn(async () => ({
-  ok: true,
-  status: 200,
-  json: async () =>
-    require('./docs/evidence/nowplaying-524.json'),
-})) as unknown as typeof fetch;
+global.fetch = jest.fn(async (input: RequestInfo | URL) => {
+  const url = String(input);
+  const payload = url.includes('/ondemand/')
+    ? require('./docs/evidence/ondemand-524.json')
+    : require('./docs/evidence/nowplaying-524.json');
+  return { ok: true, status: 200, json: async () => payload };
+}) as unknown as typeof fetch;

@@ -6,6 +6,7 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { Card, type CardProps } from './Card';
 export { DetailHeader, TabHeader, type DetailHeaderProps, type TabHeaderProps } from './Header';
 export { Divider, type DividerProps } from './Divider';
+export { EmissionRow, type EmissionRowProps } from './EmissionRow';
 export { Icon, type IconName, type IconProps } from './Icon';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { ListItem, type ListItemProps } from './ListItem';

@@ -7,8 +7,11 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { I18nProvider, useI18n } from '@/i18n/I18nProvider';
+import { CatalogProvider } from '@/api/CatalogProvider';
 import { StationProvider } from '@/api/StationProvider';
 import { AudioProvider } from '@/audio/AudioProvider';
+import { DownloadsProvider } from '@/library/DownloadsProvider';
+import { FavoritesProvider } from '@/library/FavoritesProvider';
 import { SettingsProvider, useSettings } from '@/settings/SettingsProvider';
 import { fontAssets } from '@/theme/fonts';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -40,7 +43,13 @@ export default function RootLayout() {
           <ThemeProvider>
             <StationProvider>
               <AudioProvider>
-                <AppShell />
+                <CatalogProvider>
+                  <FavoritesProvider>
+                    <DownloadsProvider>
+                      <AppShell />
+                    </DownloadsProvider>
+                  </FavoritesProvider>
+                </CatalogProvider>
               </AudioProvider>
             </StationProvider>
           </ThemeProvider>

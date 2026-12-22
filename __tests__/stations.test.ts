@@ -7,6 +7,7 @@ import {
   onDemandEndpoint,
   radioIqraBf,
 } from '../config/stations';
+import { resolveOnDemandUrl } from '@/api/tracks';
 
 describe('configuration station (valeurs réelles, aucun secret)', () => {
   it('épingle la station 524 RADIO IQRA BF et ses endpoints', () => {
@@ -47,5 +48,18 @@ describe('configuration station (valeurs réelles, aucun secret)', () => {
     expect(isAllowedMediaUrl('https://exemple.invalid/radio.mp3')).toBe(false);
     expect(isAllowedMediaUrl('javascript:alert(1)')).toBe(false);
     expect(isAllowedMediaUrl('pas une url')).toBe(false);
+  });
+
+  it('résout une URL on-demand relative et refuse tout hôte ou schéma étranger', () => {
+    expect(
+      resolveOnDemandUrl({ download_url: '/api/station/524/ondemand/download/1' }),
+    ).toBe('https://a10.asurahosting.com/api/station/524/ondemand/download/1');
+    expect(resolveOnDemandUrl({ download_url: '' })).toBeNull();
+    expect(
+      resolveOnDemandUrl({ download_url: 'https://exemple.invalid/emission.mp3' }),
+    ).toBeNull();
+    expect(
+      resolveOnDemandUrl({ download_url: 'http://a10.asurahosting.com/emission.mp3' }),
+    ).toBeNull();
   });
 });

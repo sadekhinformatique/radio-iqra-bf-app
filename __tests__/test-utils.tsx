@@ -3,9 +3,12 @@ import { render, type RenderOptions, type RenderResult } from '@testing-library/
 import type { ReactElement, ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CatalogProvider } from '@/api/CatalogProvider';
 import { StationProvider } from '@/api/StationProvider';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { DownloadsProvider } from '@/library/DownloadsProvider';
+import { FavoritesProvider } from '@/library/FavoritesProvider';
 import { SettingsProvider } from '@/settings/SettingsProvider';
 import { type AppSettings, SETTINGS_STORAGE_KEY } from '@/storage/settings';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -37,7 +40,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <I18nProvider>
           <ThemeProvider>
             <StationProvider>
-              <AudioProvider>{children}</AudioProvider>
+              <AudioProvider>
+                <CatalogProvider>
+                  <FavoritesProvider>
+                    <DownloadsProvider>{children}</DownloadsProvider>
+                  </FavoritesProvider>
+                </CatalogProvider>
+              </AudioProvider>
             </StationProvider>
           </ThemeProvider>
         </I18nProvider>
