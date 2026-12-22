@@ -21,6 +21,14 @@ jest.mock('@/offline/downloadFile', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   require('./__tests__/fakes/download-file'),
 );
+jest.mock('expo-location', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('./__tests__/fakes/expo-location'),
+);
+jest.mock('expo-notifications', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  require('./__tests__/fakes/expo-notifications'),
+);
 
 // Aucun test ne touche le vrai réseau : l'API renvoie les preuves réelles enregistrées.
 // Les tests de la couche API remplacent cette fonction par leurs propres scénarios.

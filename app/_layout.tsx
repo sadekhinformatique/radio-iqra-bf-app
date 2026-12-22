@@ -12,6 +12,7 @@ import { StationProvider } from '@/api/StationProvider';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { DownloadsProvider } from '@/library/DownloadsProvider';
 import { FavoritesProvider } from '@/library/FavoritesProvider';
+import { PrayerProvider } from '@/prayer/PrayerProvider';
 import { SettingsProvider, useSettings } from '@/settings/SettingsProvider';
 import { fontAssets } from '@/theme/fonts';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -46,7 +47,9 @@ export default function RootLayout() {
                 <CatalogProvider>
                   <FavoritesProvider>
                     <DownloadsProvider>
-                      <AppShell />
+                      <PrayerProvider>
+                        <AppShell />
+                      </PrayerProvider>
                     </DownloadsProvider>
                   </FavoritesProvider>
                 </CatalogProvider>

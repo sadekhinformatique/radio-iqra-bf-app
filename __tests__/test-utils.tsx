@@ -9,6 +9,7 @@ import { AudioProvider } from '@/audio/AudioProvider';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { DownloadsProvider } from '@/library/DownloadsProvider';
 import { FavoritesProvider } from '@/library/FavoritesProvider';
+import { PrayerProvider } from '@/prayer/PrayerProvider';
 import { SettingsProvider } from '@/settings/SettingsProvider';
 import { type AppSettings, SETTINGS_STORAGE_KEY } from '@/storage/settings';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -43,7 +44,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
               <AudioProvider>
                 <CatalogProvider>
                   <FavoritesProvider>
-                    <DownloadsProvider>{children}</DownloadsProvider>
+                    <DownloadsProvider>
+                      <PrayerProvider>{children}</PrayerProvider>
+                    </DownloadsProvider>
                   </FavoritesProvider>
                 </CatalogProvider>
               </AudioProvider>

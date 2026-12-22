@@ -1,21 +1,26 @@
 /** Types de configuration d'une station de radio (isole tout contenu propre à une station). */
 
-export type PrayerMethodName =
-  | 'MuslimWorldLeague'
-  | 'Egyptian'
-  | 'Karachi'
-  | 'UmmAlQura'
-  | 'Dubai'
-  | 'MoonsightingCommittee'
-  | 'NorthAmerica'
-  | 'Kuwait'
-  | 'Qatar'
-  | 'Singapore'
-  | 'Turkey'
-  | 'Tehran'
-  | 'Other';
+export const PRAYER_METHOD_NAMES = [
+  'MuslimWorldLeague',
+  'Egyptian',
+  'Karachi',
+  'UmmAlQura',
+  'Dubai',
+  'MoonsightingCommittee',
+  'NorthAmerica',
+  'Kuwait',
+  'Qatar',
+  'Singapore',
+  'Turkey',
+  'Tehran',
+  'Other',
+] as const;
 
-export type PrayerMadhabName = 'shafi' | 'hanafi';
+export type PrayerMethodName = (typeof PRAYER_METHOD_NAMES)[number];
+
+export const PRAYER_MADHAB_NAMES = ['shafi', 'hanafi'] as const;
+
+export type PrayerMadhabName = (typeof PRAYER_MADHAB_NAMES)[number];
 
 export type StreamKind = 'hls' | 'mp3';
 

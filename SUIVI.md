@@ -1,7 +1,7 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — fin de la **phase 4** (émissions on-demand, recherche, favoris, téléchargements hors ligne). Phases 1 à 3 livrées ; tests terrain toujours bloqués par l'absence d'appareil (B-12).
+Dernière mise à jour : 22/12/2026 — **phase 5** livrée pour son cœur calculable (prière, villes, Qibla, alertes) ; comportements natifs NON TESTÉS (B-12). Phases 1 à 4 livrées.
 
 ## Vue d'ensemble
 
@@ -11,7 +11,7 @@ Dernière mise à jour : 22/12/2026 — fin de la **phase 4** (émissions on-dem
 | 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | **Livrée — recette visuelle sur appareil NON TESTÉE** | — |
 | 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | **Livrée — test terrain NON TESTÉ** | — |
 | 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | **Livrée — test terrain NON TESTÉ** | — |
-| 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | À venir | — |
+| 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | **Livrée (cœur) — natif NON TESTÉ** | Reste : replanification auto, alarmes exactes |
 | 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | À venir | — |
 | 7 | Tests (unitaires, intégration, terrain), qualité, `expo-doctor`, builds EAS, docs publication | À venir | — |
 | 8 | Recette finale contre la définition de terminé, tableau exigence/preuve, corrections | À venir | — |
@@ -202,4 +202,41 @@ export_exit=0
 
 ### Prochaine étape
 
-Phase 5 : horaires de prière (`adhan`), villes GeoNames, écrans 10–12, notifications locales, Qibla et calibration (13–14), avec permissions et capteurs NON TESTÉS sur le poste.
+## Phase 5 — prière, villes, alertes, Qibla, calibration (22/12/2026)
+
+### Fait
+
+- **Villes** : `scripts/build-cities.py` génère `src/prayer/bf-cities.ts` (98 lieux habités) depuis la preuve GeoNames `docs/evidence/geonames-bf/BF.txt` (CC BY 4.0) ; aucune ville inventée.
+- **Calcul local** (`src/prayer/prayerTimes.ts`, `adhan`) : 13 méthodes de la station, madhab Shafi/Hanafi, six horaires du jour, prochaine prière, clé de date et temps restant ; erreurs de calcul explicites (`PrayerCalculationError`).
+- **Préférences** : `src/storage/prayer.ts` (`iqra.prayer.v1` validé par Zod : ville, méthode, madhab, alertes) et `PrayerProvider` (horaires du jour mémorisés, recalcul au changement de jour, erreurs de stockage visibles).
+- **Qibla** : `src/qibla/geometry.ts` (cap orthodromique vers la Kaaba, écart angulaire, alignement, précision) et `useCompassHeading` (`trueHeading` d'`expo-location`, jamais un cap magnétique présenté comme vrai ; repli en mode degrés si permission/capteur absent).
+- **Écrans 10–14** : Prière (prochaine prière, liste du jour, ville/méthode provisoires, liens), Ville et calcul (recherche GeoNames hors ligne, position ponctuelle, 13 méthodes, 2 madhabs), Alertes (canal Android, permissions honnêtes, sélection des prières, planification 7 jours, notification de test), Qibla (cap vrai, boussole, alignement, mode degrés), Calibration (niveau réel du capteur, consignes).
+- **Planification testable** (`src/prayer/alerts.ts`) : horaires futurs uniquement, tri chronologique, plafond 60 (< 64 iOS).
+- Tests : calcul adhan (ordre des horaires, Asr hanafi ≥ shafi), prochaine prière, géométrie Qibla (caps cardinaux, Ouagadougou→Kaaba, écarts), classification de précision, planification et plafond, préférences persistées.
+
+### Vérifications exécutées
+
+```text
+npx tsc --noEmit  → tsc_exit=0
+npm run lint      → lint_exit=0
+npx jest --ci     → 21 suites, 159 tests passed
+npx expo-doctor   → 20/20 checks passed
+npx expo export --platform android → bundle 4.3 MB, export réussi
+```
+
+### Reste à faire dans cette phase (non livré)
+
+- Replanification automatique des alertes à chaque ouverture de l'app (actuellement : à l'activation et au changement de prières).
+- Parcours d'autorisation des alarmes exactes Android 12+ (texte présent, pas encore d'action native).
+- Reprise/replanification si une notification échoue.
+
+### Non testé (NON TESTÉ, B-12/B-14)
+
+- Capteur d'orientation réel, absence de capteur, permission refusée, calibration : double Jest uniquement.
+- Notifications locales réelles (permission Android/iOS, canal, alarmes exactes, notification à l'heure, 7 jours) : procédure téléphone à exécuter.
+- Horaires comparés à la référence locale de la radio : bloqué par B-07 (méthode/madhab non validés).
+- Rendu visuel FR/AR RTL et clair/sombre des écrans 10–14 sur appareil.
+
+### Prochaine étape
+
+Terminer les trois points restants ci-dessus, puis phase 6 (menu Plus et écrans de contenu 15–20).
