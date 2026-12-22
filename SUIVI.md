@@ -323,4 +323,4 @@ npx expo export --platform android → bundle Metro construit (export_exit=0)
 
 ### Prochaine étape
 
-Exécuter la recette sur appareils réels et les builds EAS dès que les comptes (B-09), l'environnement de test (B-12) et les contenus officiels sont fournis. Le dépôt GitHub distant est préparé localement.
+Exécuter la recette sur appareils réels et les builds EAS dès que les comptes (B-09), l'environnement de test (B-12) et les contenus officiels sont fournis. Le code est publié sur `https://github.com/sadekhinformatique/radio-iqra-bf-app` (dépôt privé, branche `master`).

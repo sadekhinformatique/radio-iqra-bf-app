@@ -94,5 +94,5 @@ npx expo export --platform android → bundle Metro construit
   **Bloqué** B-03/B-04/B-05/B-06/B-07/B-08.
 - Toute la recette sur appareil (audio, notifications, capteurs, RTL natif, téléchargements,
   partage, 30 minutes en arrière-plan, mode avion, permissions) : **NON TESTÉ** B-12/B-14.
-- Dépôt GitHub distant : création impossible sans authentification GitHub de l'utilisateur
-  (voir `docs/PUBLICATION.md` § 7).
+- Dépôt GitHub distant publié : `https://github.com/sadekhinformatique/radio-iqra-bf-app`
+  (privé ; voir `docs/PUBLICATION.md` § 7).

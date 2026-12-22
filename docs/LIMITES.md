@@ -54,7 +54,8 @@ Fournis par la radio ou ses ayants droit :
 
 ## Environnement de développement
 
-- Pas de `gh` GitHub CLI installée et aucun identifiant GitHub fourni au poste : la création et la
-  publication du dépôt distant ne peuvent pas être exécutées sans authentification de l'utilisateur.
-- Le dépôt Git local est complet et committé ; la commande de publication est documentée dans
-  `docs/PUBLICATION.md` §Dépôt GitHub.
+- Le dépôt GitHub `sadekhinformatique/radio-iqra-bf-app` est créé en mode **privé** ; sa visibilité
+  peut être modifiée par le propriétaire du compte.
+- Aucune `gh` CLI n'est installée sur le poste : les opérations Git passent par le remote HTTPS
+  `origin` et le gestionnaire d'identifiants Windows.
+- Détail : `docs/PUBLICATION.md` §Dépôt GitHub.

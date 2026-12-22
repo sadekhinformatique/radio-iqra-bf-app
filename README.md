@@ -8,6 +8,8 @@ Direct audio, émissions à la demande, horaires de prière, Qibla et contenus d
 > reste **NON TESTÉE** faute d'appareil dans l'environnement de développement, et certains
 > contenus officiels (logo, contacts, politique de confidentialité) sont **à fournir par la radio**.
 > Voir [`docs/LIMITES.md`](docs/LIMITES.md) et [`BLOCAGES.md`](BLOCAGES.md).
+>
+> Dépôt : `https://github.com/sadekhinformatique/radio-iqra-bf-app` (privé, branche `master`).
 
 ## Fonctionnalités
 

@@ -124,20 +124,17 @@ publication est impossible.
 
 ## 7. Dépôt GitHub
 
-Le dépôt Git local est complet et committé (`radio-iqra-bf-app/`). La création d'un dépôt distant
-exige une authentification GitHub qui n'est pas disponible sur ce poste (aucune `gh` CLI installée,
-aucun jeton, aucun identifiant fourni). Une fois authentifié :
+Le code est publié dans un dépôt **privé** :
+
+`https://github.com/sadekhinformatique/radio-iqra-bf-app`
+
+Le remote `origin` est configuré et la branche `master` suit `origin/master`.
 
 ```bash
-gh auth login
-gh repo create radio-iqra-bf-app --private --source . --push
+git push            # publier les prochains commits
+git remote -v       # vérifier le remote
 ```
 
-Sans `gh` :
-
-1. créer le dépôt vide sur github.com ;
-2. `git remote add origin https://github.com/<compte>/radio-iqra-bf-app.git` ;
-3. `git push -u origin master` (branche actuelle : `master`).
-
-Choisir privé ou public selon la décision de la radio ; ne jamais committer de clé, de keystore
-ou de fichier de credentials (déjà ignorés par `.gitignore`).
+La visibilité (privé → public) se change dans les réglages du dépôt GitHub, selon la décision de
+la radio. Ne jamais committer de clé, de keystore ou de fichier de credentials (déjà ignorés par
+`.gitignore`).
