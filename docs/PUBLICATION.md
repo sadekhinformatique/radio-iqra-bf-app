@@ -141,10 +141,12 @@ ou de fichier de credentials (déjà ignorés par `.gitignore`).
 ## 8. PWA (Android et iPhone)
 
 - Code source : dépôt public `radio-iqra-bf-app`.
-- Build publié : dépôt public `radio-iqra-bf-pwa`
-  (`https://github.com/sadekhinformatique/radio-iqra-bf-pwa`), servi par GitHub Pages :
-  **https://sadekhinformatique.github.io/radio-iqra-bf-pwa/**
-- Mise à jour : `npm run build:web`, puis pousser le contenu de `dist/` sur la branche `main` du
+- Deux hébergements du même build web :
+  - **Fly.io** : https://radio-iqra-bf-pwa.fly.dev/ (`fly.toml`, `Dockerfile` nginx) ;
+  - **GitHub Pages** : https://sadekhinformatique.github.io/radio-iqra-bf-pwa/
+    (dépôt public `radio-iqra-bf-pwa`).
+- Mise à jour Fly.io : `npm run build:web:root` puis `fly deploy`.
+- Mise à jour GitHub Pages : `npm run build:web`, puis pousser `dist/` sur la branche `main` du
   dépôt `radio-iqra-bf-pwa`.
 - Installation : Chrome/Android → « Installer l'application » ; Safari/iOS → « Sur l'écran
   d'accueil ». Aucun magasin, aucun Play Protect.

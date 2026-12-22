@@ -12,7 +12,8 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "doctor": "expo-doctor",
-    "build:web": "expo export --platform web --output-dir dist && node scripts/finalize-pwa.js"
+    "build:web": "node scripts/build-pwa.js /radio-iqra-bf-pwa",
+    "build:web:root": "node scripts/build-pwa.js /"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",

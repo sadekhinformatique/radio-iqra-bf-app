@@ -55,9 +55,9 @@ Fournis par la radio ou ses ayants droit :
 
 ## PWA et APK hors magasin
 
-- La PWA installable (Android/iPhone) dépend du navigateur : pas d'alertes de prière locales
-  planifiées, pas de téléchargement d'émissions hors ligne, boussole variable, lecture en
-  arrière-plan limitée par iOS/Safari.
+- La PWA installable (Android/iPhone), hébergée sur Fly.io et GitHub Pages, dépend du navigateur :
+  pas d'alertes de prière locales planifiées, pas de téléchargement d'émissions hors ligne,
+  boussole variable, lecture en arrière-plan limitée par iOS/Safari.
 - Un APK distribué hors Play Store peut déclencher l'avertissement Google Play Protect : il faut
   expliquer à l'utilisateur comment autoriser l'installation. Un identifiant de package définitif
   et une signature de release sont requis avant toute distribution large.

@@ -14,7 +14,8 @@ const dist = path.join(root, 'dist');
 const indexPath = path.join(dist, 'index.html');
 
 const appJson = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'));
-const configuredBase = appJson.expo?.experiments?.baseUrl ?? '';
+const configuredBase =
+  process.env.PWA_BASE_PATH ?? appJson.expo?.experiments?.baseUrl ?? '';
 const basePath = `${String(configuredBase).replace(/\/+$/, '')}/`;
 
 if (!fs.existsSync(indexPath)) {

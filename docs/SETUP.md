@@ -40,13 +40,20 @@ npx eas build --profile development --platform android
 ## PWA (web)
 
 ```bash
-npm run build:web
+npm run build:web        # hébergement en sous-dossier (GitHub Pages)
+npm run build:web:root   # hébergement à la racine (Fly.io)
 ```
 
 La commande exporte le site web dans `dist/` puis `scripts/finalize-pwa.js` injecte le manifeste,
 les métadonnées iOS et l'enregistrement du service worker, copie `index.html` en `404.html` et
-ajoute `.nojekyll`. Le site est hébergé sur GitHub Pages :
-`https://sadekhinformatique.github.io/radio-iqra-bf-pwa/`.
+ajoute `.nojekyll`.
+
+Hébergements actuels :
+
+- **Fly.io** : `https://radio-iqra-bf-pwa.fly.dev/` (`fly.toml` + `Dockerfile` nginx).
+  Redéploiement : `npm run build:web:root` puis `fly deploy`.
+- **GitHub Pages** : `https://sadekhinformatique.github.io/radio-iqra-bf-pwa/`.
+  Redéploiement : `npm run build:web` puis pousser `dist/` sur le dépôt `radio-iqra-bf-pwa`.
 
 Pour tester localement, servir le dossier parent avec le sous-dossier `radio-iqra-bf-pwa`
 (`experiments.baseUrl` vaut `/radio-iqra-bf-pwa`) et ouvrir
