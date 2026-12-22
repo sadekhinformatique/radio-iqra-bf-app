@@ -1,7 +1,7 @@
 import { useNetworkState } from 'expo-network';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { loadOnDemandCache, saveOnDemandCache } from './cache';
+import { clearOnDemandCache, loadOnDemandCache, saveOnDemandCache } from './cache';
 import type { OnDemandResponse } from './contracts';
 import { fetchOnDemand } from './stationApi';
 
@@ -13,6 +13,8 @@ export interface OnDemandCatalogValue {
   updatedAt: number | null;
   fromCache: boolean;
   refresh: () => void;
+  /** Vide le cache du catalogue ; `false` si le stockage est indisponible. */
+  clearCache: () => Promise<boolean>;
 }
 
 interface CatalogState {
@@ -87,6 +89,16 @@ export function useOnDemandCatalog(): OnDemandCatalogValue {
     void refresh();
   }, [isOffline, refresh]);
 
+  const clearCache = useCallback(async (): Promise<boolean> => {
+    try {
+      await clearOnDemandCache();
+    } catch {
+      return false;
+    }
+    setState(INITIAL);
+    return true;
+  }, []);
+
   const value = useMemo<OnDemandCatalogValue>(
     () => ({
       items: state.items,
@@ -96,8 +108,9 @@ export function useOnDemandCatalog(): OnDemandCatalogValue {
       refresh: () => {
         void refresh();
       },
+      clearCache,
     }),
-    [isOffline, state, refresh],
+    [isOffline, state, refresh, clearCache],
   );
 
   return value;

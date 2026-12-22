@@ -75,3 +75,8 @@ export async function saveOnDemandCache(
 ): Promise<void> {
   await AsyncStorage.setItem(ON_DEMAND_CACHE_KEY, JSON.stringify({ fetchedAt, payload }));
 }
+
+/** Supprime le cache du catalogue (peut rejeter si le stockage est indisponible). */
+export async function clearOnDemandCache(): Promise<void> {
+  await AsyncStorage.removeItem(ON_DEMAND_CACHE_KEY);
+}

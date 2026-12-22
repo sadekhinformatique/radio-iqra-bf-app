@@ -9,6 +9,8 @@ export interface FavoritesContextValue {
   isFavorite: (trackId: string) => boolean;
   /** Ajoute ou retire un favori ; `false` si l'écriture a échoué (état inchangé). */
   toggleFavorite: (trackId: string) => Promise<boolean>;
+  /** Efface tous les favoris ; `false` si l'écriture a échoué (état inchangé). */
+  clearFavorites: () => Promise<boolean>;
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
@@ -56,6 +58,20 @@ export function FavoritesProvider({ children }: PropsWithChildren) {
     return true;
   }, []);
 
+  const clearFavorites = useCallback(async (): Promise<boolean> => {
+    if (idsRef.current.length === 0) return true;
+    try {
+      await saveFavorites([]);
+    } catch {
+      setStorageError(true);
+      return false;
+    }
+    idsRef.current = [];
+    setFavoriteIds([]);
+    setStorageError(false);
+    return true;
+  }, []);
+
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
 
   const value = useMemo<FavoritesContextValue>(
@@ -65,8 +81,9 @@ export function FavoritesProvider({ children }: PropsWithChildren) {
       storageError,
       isFavorite: (trackId: string) => favoriteSet.has(trackId),
       toggleFavorite,
+      clearFavorites,
     }),
-    [favoriteIds, favoriteSet, hydrated, storageError, toggleFavorite],
+    [favoriteIds, favoriteSet, hydrated, storageError, toggleFavorite, clearFavorites],
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;

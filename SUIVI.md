@@ -1,7 +1,7 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — **phase 5** livrée pour son cœur calculable (prière, villes, Qibla, alertes) ; comportements natifs NON TESTÉS (B-12). Phases 1 à 4 livrées.
+Dernière mise à jour : 22/12/2026 — **phase 6** livrée (menu Plus et écrans 15–20) ; rendu visuel, partage natif et RTL natif NON TESTÉS sur appareil (B-12). Phases 1 à 5 livrées.
 
 ## Vue d'ensemble
 
@@ -12,7 +12,7 @@ Dernière mise à jour : 22/12/2026 — **phase 5** livrée pour son cœur calcu
 | 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | **Livrée — test terrain NON TESTÉ** | — |
 | 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | **Livrée — test terrain NON TESTÉ** | — |
 | 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | **Livrée (cœur) — natif NON TESTÉ** | Reste : replanification auto, alarmes exactes |
-| 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | À venir | — |
+| 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | **Livrée — recette visuelle et RTL natif NON TESTÉS** | Contenus client toujours manquants (B-04/B-05/B-08) |
 | 7 | Tests (unitaires, intégration, terrain), qualité, `expo-doctor`, builds EAS, docs publication | À venir | — |
 | 8 | Recette finale contre la définition de terminé, tableau exigence/preuve, corrections | À venir | — |
 
@@ -239,4 +239,50 @@ npx expo export --platform android → bundle 4.3 MB, export réussi
 
 ### Prochaine étape
 
-Terminer les trois points restants ci-dessus, puis phase 6 (menu Plus et écrans de contenu 15–20).
+Terminer les trois points restants ci-dessus (reste de la phase 5).
+
+## Phase 6 — menu Plus et écrans de contenu 15–20 (22/12/2026)
+
+### Fait
+
+- **15 Plus** (`app/(tabs)/plus.tsx`) : identité réelle (mot-symbole provisoire, nom, slogan), sections Informations (Contact, À propos), Réglages (Paramètres, Langue, Confidentialité), Partage natif via `Share.share` avec message réel et erreur affichée, version lue depuis `expo-constants`. Chaque entrée mène à un écran réel : aucun bouton mort.
+- **16 Contact** (`app/plus/contact.tsx`) : coordonnées lues uniquement dans `config/stations` ; aucune coordonnée fournie (B-04) → état honnête « Coordonnées non fournies », aucune ligne vide cliquable. Les canaux `mailto:` / `tel:` sont construits par `src/utils/contact.ts` dès que des valeurs seront fournies (adresse affichée sans lien factice).
+- **17 À propos** (`app/plus/a-propos.tsx`) : présentation réelle de la station issue de l’API (`station.description`, nettoyée et attribuée), description de l’application, version, sources et licences (GeoNames, polices, icônes), note sur les horaires de prière et sur les données. Aucun site officiel affiché tant que `websiteUrl` est `null` (domaine mort B-10).
+- **18 Paramètres** (`app/plus/parametres.tsx`) : thème Système/Clair/Sombre persistant, raccourcis réels vers Langue, Alertes et Ville, statistiques de stockage (favoris, téléchargements, espace, cache daté) et actions confirmées : vider le cache du catalogue, effacer les favoris, supprimer les téléchargements, réinitialiser l’apparence. Actions désactivées quand il n’y a rien à faire ; résultat réel affiché (succès ou erreur de stockage).
+- **19 Langue** (`app/plus/langue.tsx`) : options FR / العربية accessibles (rôle radio), aperçu immédiat, persistance du choix, application du sens de lecture (`setLanguage`), retour utilisateur selon `applied` / `reloading` / `reload-failed` / `save-failed`.
+- **20 Confidentialité** (`app/plus/confidentialite.tsx`) : politique officielle absente (B-08) → état « document non fourni », aucun lien externe factice ; trois sections factuelles sur les données locales, les échanges réseau et les permissions. Bouton d’ouverture ajouté pour le jour où l’URL sera fournie.
+- **Providers étendus** pour les actions de stockage : `FavoritesProvider.clearFavorites`, `DownloadsProvider.removeAll` (refus si une tâche est en cours), `useOnDemandCatalog.clearCache` (+ `clearOnDemandCache` dans `src/api/cache.ts`).
+- **i18n** : clés ajoutées FR/AR (`about.website`, `language.saved`, `privacy.openPolicy`, `privacy.openError`) ; libellé de l’espace de stockage précisé (« Espace des téléchargements »). Dictionnaires toujours à égalité de clés.
+- **Tests** (`__tests__/plus-screens.test.tsx`, 13 tests) : navigation réelle par les cinq entrées du menu Plus avec retour, partage réussi et en échec, état Contact vide, présentation API attribuée sur À propos, actions de stockage confirmées (thème, réinitialisation, favoris, téléchargements, cache) avec vérification du stockage, changement de langue persistant et appliqué, état Confidentialité honnête, et rendu des six écrans Plus en arabe avec `writingDirection: rtl`.
+- Coordonnées de contact et lien de confidentialité testés comme fonctions pures pour les cas futurs ; aucune donnée factice n’est affichée dans l’application.
+
+### Vérifications exécutées (22/12/2026)
+
+```text
+--- npm run typecheck
+tsc --noEmit  → tsc_exit=0
+--- npm run lint
+eslint .      → lint_exit=0
+--- npm test -- --ci
+Test Suites: 22 passed, 22 total
+Tests:       172 passed, 172 total
+--- npx expo-doctor
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+--- npx expo export --platform android
+android bundles (1): _expo/static/js/android/entry-bbb44107e94597597676907184b35b39.hbc (4.3MB)
+export_exit=0
+```
+
+### Non testé à ce stade (NON TESTÉ)
+
+- **Rendu visuel** des écrans 15–20 (clair/sombre, FR/AR RTL) sur téléphone ou émulateur : toujours sans appareil ni SDK Android/iOS sur le poste (B-12). Procédure : ouvrir l’onglet Plus, parcourir chaque entrée en français puis en arabe, vérifier le miroir, la lisibilité Amiri et les contrastes.
+- **Rechargement natif RTL** après changement de langue : simulé par Jest (`applyLanguageDirection` remplacé), comportement réel à confirmer sur un build de développement.
+- **Feuille de partage native** : `Share.share` espionné en Jest, pas sur appareil.
+- **Liens `mailto:` / `tel:` réels** : aucune coordonnée fournie (B-04) ; logique testée en unitaire seulement.
+- **Lien externe de confidentialité** : aucune URL fournie (B-08) ; le bouton reste masqué.
+- **Boîtes de confirmation et opérations de fichiers réelles** : `Alert.alert` et le module de téléchargement sont doublés en Jest ; à vérifier sur appareil.
+
+### Prochaine étape
+
+Phase 7 (qualité, builds EAS, documentation de publication) après validation utilisateur de cette phase 6 ; les points restants de la phase 5 (replanification auto, alarmes exactes Android) restent ouverts.

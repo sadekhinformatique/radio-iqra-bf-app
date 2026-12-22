@@ -500,6 +500,7 @@ export const fr = {
     dataHeading: 'Données de la radio',
     dataBody:
       'Métadonnées et catalogue fournis par l’API publique de la station. Aucune donnée personnelle n’est collectée par l’application.',
+    website: 'Site officiel',
   },
   settings: {
     title: 'Paramètres',
@@ -518,7 +519,7 @@ export const fr = {
     storage: 'Stockage local',
     favoritesCount: 'Favoris : {count}',
     downloadsCount: 'Émissions hors ligne : {count}',
-    storageUsed: 'Espace utilisé : {size}',
+    storageUsed: 'Espace des téléchargements : {size}',
     cachedCatalog: 'Catalogue en cache : {status}',
     cachedCatalogAt: 'enregistré le {date}',
     cachedCatalogNone: 'aucun',
@@ -566,6 +567,7 @@ export const fr = {
     frenchNameInFrench: 'Français',
     arabicNameInFrench: 'Arabe',
     applying: 'Application en cours…',
+    saved: 'Langue enregistrée.',
   },
   privacy: {
     title: 'Confidentialité',
@@ -581,6 +583,8 @@ export const fr = {
     permissionsTitle: 'Autorisations',
     permissionsBody:
       'La localisation est utilisée pour la Qibla, les horaires de prière et, si vous l’activez, pour lire le cap de la boussole. Les notifications servent uniquement aux alertes de prière locales.',
+    openPolicy: 'Ouvrir la politique de confidentialité',
+    openError: 'Impossible d’ouvrir le lien de la politique de confidentialité.',
   },
   notFound: {
     title: 'Page introuvable',

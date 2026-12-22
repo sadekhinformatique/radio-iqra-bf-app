@@ -49,6 +49,8 @@ export interface DownloadsContextValue {
   cancel: () => void;
   /** Supprime le fichier et l'entrée ; `false` si le stockage a échoué. */
   remove: (trackId: string) => Promise<boolean>;
+  /** Supprime tous les téléchargements ; `false` si un téléchargement est en cours ou si le stockage a échoué. */
+  removeAll: () => Promise<boolean>;
   clearError: () => void;
 }
 
@@ -168,6 +170,28 @@ export function DownloadsProvider({ children }: PropsWithChildren) {
     return true;
   }, []);
 
+  const removeAll = useCallback(async (): Promise<boolean> => {
+    if (activeRef.current !== null) return false;
+    const entries = Object.values(indexRef.current);
+    if (entries.length === 0) return true;
+    try {
+      await saveDownloadsIndex({});
+    } catch {
+      setLastError('storage');
+      return false;
+    }
+    indexRef.current = {};
+    setDownloads({});
+    for (const entry of entries) {
+      try {
+        deleteDownloadedFile(entry.fileUri);
+      } catch {
+        // Le fichier sera réconcilié au prochain lancement.
+      }
+    }
+    return true;
+  }, []);
+
   const clearError = useCallback((): void => setLastError(null), []);
 
   const totalSize = useMemo(
@@ -176,8 +200,19 @@ export function DownloadsProvider({ children }: PropsWithChildren) {
   );
 
   const value = useMemo<DownloadsContextValue>(
-    () => ({ downloads, hydrated, active, lastError, totalSize, download, cancel, remove, clearError }),
-    [downloads, hydrated, active, lastError, totalSize, download, cancel, remove, clearError],
+    () => ({
+      downloads,
+      hydrated,
+      active,
+      lastError,
+      totalSize,
+      download,
+      cancel,
+      remove,
+      removeAll,
+      clearError,
+    }),
+    [downloads, hydrated, active, lastError, totalSize, download, cancel, remove, removeAll, clearError],
   );
 
   return <DownloadsContext.Provider value={value}>{children}</DownloadsContext.Provider>;

@@ -494,6 +494,7 @@ export const ar: DictionaryShape<typeof fr> = {
     dataHeading: 'بيانات الإذاعة',
     dataBody:
       'البيانات الوصفية والمكتبة مقدّمة من الواجهة البرمجية العامة للإذاعة. لا يجمع التطبيق أي بيانات شخصية.',
+    website: 'الموقع الرسمي',
   },
   settings: {
     title: 'الإعدادات',
@@ -512,7 +513,7 @@ export const ar: DictionaryShape<typeof fr> = {
     storage: 'التخزين المحلي',
     favoritesCount: 'المفضلة: {count}',
     downloadsCount: 'البرامج دون اتصال: {count}',
-    storageUsed: 'المساحة المستخدمة: {size}',
+    storageUsed: 'مساحة التحميلات: {size}',
     cachedCatalog: 'المكتبة المحفوظة: {status}',
     cachedCatalogAt: 'محفوظة بتاريخ {date}',
     cachedCatalogNone: 'لا توجد',
@@ -560,6 +561,7 @@ export const ar: DictionaryShape<typeof fr> = {
     frenchNameInFrench: 'الفرنسية',
     arabicNameInFrench: 'العربية',
     applying: 'جارٍ التطبيق…',
+    saved: 'تم حفظ اللغة.',
   },
   privacy: {
     title: 'الخصوصية',
@@ -575,6 +577,8 @@ export const ar: DictionaryShape<typeof fr> = {
     permissionsTitle: 'الأذونات',
     permissionsBody:
       'يُستخدم الموقع لتحديد القبلة ومواقيت الصلاة، ولقراءة اتجاه البوصلة إذا فعّلتها. وتُستخدم الإشعارات لتنبيهات الصلاة المحلية فقط.',
+    openPolicy: 'فتح سياسة الخصوصية',
+    openError: 'تعذّر فتح رابط سياسة الخصوصية.',
   },
   notFound: {
     title: 'الصفحة غير موجودة',
