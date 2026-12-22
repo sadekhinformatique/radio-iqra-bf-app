@@ -4,15 +4,21 @@ import { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, View } from 'react-native';
 
 import { useI18n } from '@/i18n/I18nProvider';
-import { planPrayerAlerts } from '@/prayer/alerts';
+import { buildAlertContent } from '@/prayer/alertContent';
+import {
+  cancelPrayerAlerts,
+  ensurePrayerChannel,
+  getExactAlarmStatus,
+  PRAYER_CHANNEL_ID,
+  requestExactAlarms,
+  reschedulePrayerAlerts,
+  type ExactAlarmStatus,
+} from '@/prayer/alertScheduler';
 import { PRAYER_ALERT_NAMES, type PrayerAlertName } from '@/prayer/prayerTimes';
 import { usePrayer } from '@/prayer/PrayerProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, spacing } from '@/theme/tokens';
 import { AppText, Button, Card, DetailHeader, Icon, Screen, StateView } from '@/ui';
-import { formatClock } from '@/utils/format';
-
-const CHANNEL_ID = 'prayer-alerts';
 
 /** 12 — Alertes de prière : notifications locales planifiées 7 jours, test réel, permissions honnêtes. */
 export default function PrayerAlertsScreen() {
@@ -26,45 +32,45 @@ export default function PrayerAlertsScreen() {
   const [busy, setBusy] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [plannedCount, setPlannedCount] = useState<number | null>(null);
+  const [scheduleFailed, setScheduleFailed] = useState(false);
   const [testSent, setTestSent] = useState(false);
+  const [exactAlarm, setExactAlarm] = useState<ExactAlarmStatus | null>(null);
+  const [exactBusy, setExactBusy] = useState(false);
+
+  useEffect(() => {
+    void ensurePrayerChannel(t('alerts.channelName'), t('alerts.channelDescription')).catch(
+      () => undefined,
+    );
+  }, [t]);
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    void Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: t('alerts.channelName'),
-      description: t('alerts.channelDescription'),
-      importance: Notifications.AndroidImportance.HIGH, // eslint-disable-line import/namespace
-    }).catch(() => undefined);
-  }, [t]);
+    void getExactAlarmStatus().then(setExactAlarm);
+  }, []);
 
-  const schedule = async (prayers: readonly PrayerAlertName[]): Promise<number> => {
-    if (!preferences.city) return 0;
-    await Notifications.cancelAllScheduledNotificationsAsync();
-    const planned = planPrayerAlerts(
-      preferences.city,
-      { method: preferences.method, madhab: preferences.madhab },
+  const schedule = async (prayers: readonly PrayerAlertName[]): Promise<number | null> => {
+    const city = preferences.city;
+    if (!city) return null;
+    setScheduleFailed(false);
+    await ensurePrayerChannel(t('alerts.channelName'), t('alerts.channelDescription'));
+    const result = await reschedulePrayerAlerts({
+      city,
+      settings: { method: preferences.method, madhab: preferences.madhab },
       prayers,
-      new Date(),
-    );
-    for (const alert of planned) {
-      const prayerLabel = t(`prayer.${alert.prayer}`);
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: t('alerts.prayerTitle', { prayer: prayerLabel }),
-          body: t('alerts.prayerBody', {
-            prayer: prayerLabel,
-            time: formatClock(alert.date),
-          }),
-          sound: 'default',
-        },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.DATE,
-          date: alert.date,
-          channelId: CHANNEL_ID,
-        },
-      });
+      now: new Date(),
+      buildContent: (alert) => buildAlertContent(alert, t),
+    });
+    setScheduleFailed(result.failed > 0);
+    return result.scheduled;
+  };
+
+  const askExactAlarms = async (): Promise<void> => {
+    setExactBusy(true);
+    try {
+      setExactAlarm(await requestExactAlarms());
+    } finally {
+      setExactBusy(false);
     }
-    return planned.length;
   };
 
   const handleEnable = async (): Promise<void> => {
@@ -89,8 +95,9 @@ export default function PrayerAlertsScreen() {
     setBusy(true);
     try {
       await setAlertsEnabled(false);
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      await cancelPrayerAlerts();
       setPlannedCount(0);
+      setScheduleFailed(false);
     } catch {
       setPlannedCount(null);
     } finally {
@@ -130,7 +137,7 @@ export default function PrayerAlertsScreen() {
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: new Date(Date.now() + 5000),
-          channelId: CHANNEL_ID,
+          channelId: PRAYER_CHANNEL_ID,
         },
       });
       setTestSent(true);
@@ -192,6 +199,11 @@ export default function PrayerAlertsScreen() {
                 ? t('alerts.plannedNone')
                 : t('alerts.plannedCount', { count: plannedCount })}
             </AppText>
+            {scheduleFailed ? (
+              <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
+                {t('alerts.errorScheduling')}
+              </AppText>
+            ) : null}
             <AppText variant="bodySm" color={colors.onSurfaceVariant}>
               {t('alerts.scheduleNote')}
             </AppText>
@@ -251,10 +263,43 @@ export default function PrayerAlertsScreen() {
                 {t('alerts.testScheduled')}
               </AppText>
             ) : null}
-            <AppText variant="bodySm" color={colors.onSurfaceVariant}>
-              {t('alerts.exactAlarmExplanation')}
-            </AppText>
           </View>
+
+          {Platform.OS === 'android' ? (
+            <View style={{ gap: spacing.xs }}>
+              <AppText variant="titleMd" color={colors.onSurface}>
+                {t('alerts.exactAlarmTitle')}
+              </AppText>
+              <AppText variant="bodySm" color={colors.onSurfaceVariant}>
+                {t('alerts.exactAlarmExplanation')}
+              </AppText>
+              {exactAlarm === 'granted' ? (
+                <AppText variant="bodySm" color={colors.secondary} testID="alerts-exact-granted">
+                  {t('alerts.exactAlarmGrantedState')}
+                </AppText>
+              ) : exactAlarm === 'denied' ? (
+                <>
+                  <AppText variant="bodySm" color={colors.error}>
+                    {t('alerts.exactAlarmDeniedState')}
+                  </AppText>
+                  <Button
+                    label={t('alerts.exactAlarmGrant')}
+                    onPress={() => {
+                      void askExactAlarms();
+                    }}
+                    loading={exactBusy}
+                    variant="outline"
+                    icon="alarm"
+                    testID="alerts-exact-alarm"
+                  />
+                </>
+              ) : exactAlarm === 'unavailable' ? (
+                <AppText variant="bodySm" color={colors.onSurfaceVariant}>
+                  {t('alerts.exactAlarmUnknown')}
+                </AppText>
+              ) : null}
+            </View>
+          ) : null}
         </>
       )}
     </Screen>

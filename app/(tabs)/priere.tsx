@@ -13,7 +13,7 @@ import {
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, spacing } from '@/theme/tokens';
 import { AppText, Badge, Button, Card, Icon, Screen, StateView, TabHeader } from '@/ui';
-import { formatClock } from '@/utils/format';
+import { formatClock, formatDate } from '@/utils/format';
 
 /** 10 — Prière : horaires du jour calculés localement pour la ville choisie. */
 export default function PriereScreen() {
@@ -58,7 +58,7 @@ export default function PriereScreen() {
         <>
           <View style={{ gap: spacing.xs }}>
             <AppText variant="headlineMd" color={colors.primary}>
-              {t('prayer.today', { date: now.toLocaleDateString('fr-FR') })}
+              {t('prayer.today', { date: formatDate(now) })}
             </AppText>
             <AppText variant="bodySm" color={colors.onSurfaceVariant}>
               {t('prayer.calculatedFor', { city: preferences.city.name })}

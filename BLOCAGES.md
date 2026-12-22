@@ -1,6 +1,6 @@
 # BLOCAGES — éléments manquants ou non vérifiables
 
-Dernière mise à jour : 22/12/2026 (fin phase 6 — menu Plus et écrans 15–20). Aucun point ci-dessous ne doit être comblé par une donnée inventée. Chaque élément est masqué proprement dans l'interface tant qu'il n'est pas fourni, ou signalé comme non testé.
+Dernière mise à jour : 22/12/2026 (fin phase 8 — recette finale ; voir `docs/RECETTE.md`). Aucun point ci-dessous ne doit être comblé par une donnée inventée. Chaque élément est masqué proprement dans l'interface tant qu'il n'est pas fourni, ou signalé comme non testé.
 
 | ID | Élément manquant / bloquant | Source attendue | Impact | Comportement prévu dans l'app | Statut |
 |---|---|---|---|---|---|

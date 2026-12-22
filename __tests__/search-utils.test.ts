@@ -1,7 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { matchesSearch, normalizeSearchText } from '@/utils/search';
-import { formatBytes, formatClock, formatDateTime } from '@/utils/format';
+import { formatBytes, formatClock, formatDate, formatDateTime } from '@/utils/format';
 
 describe('normalisation de recherche', () => {
   it('ignore la casse, les accents latins et les espaces superflus', () => {
@@ -30,7 +30,9 @@ describe('normalisation de recherche', () => {
 describe('formatage local', () => {
   it('formate une date et une heure sans ICU', () => {
     expect(formatDateTime(new Date(2026, 0, 5, 7, 3))).toBe('05/01/2026 07:03');
+    expect(formatDate(new Date(2026, 0, 5))).toBe('05/01/2026');
     expect(formatClock(new Date(2026, 0, 5, 23, 59))).toBe('23:59');
+    expect(formatDate(Number.NaN)).toBe('--/--/----');
     expect(formatDateTime(Number.NaN)).toBe('--/--/---- --:--');
   });
 

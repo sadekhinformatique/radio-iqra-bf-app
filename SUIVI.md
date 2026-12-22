@@ -1,7 +1,7 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — **phase 6** livrée (menu Plus et écrans 15–20) ; rendu visuel, partage natif et RTL natif NON TESTÉS sur appareil (B-12). Phases 1 à 5 livrées.
+Dernière mise à jour : 22/12/2026 — **phases 7 et 8** livrées pour ce qui est exécutable : contrôles automatiques, audit d'accessibilité, documentation de publication et rapport de recette. Les builds EAS et la recette sur appareil restent NON TESTÉS / bloqués (B-09, B-12, B-14). Phases 1 à 6 livrées.
 
 ## Vue d'ensemble
 
@@ -11,10 +11,10 @@ Dernière mise à jour : 22/12/2026 — **phase 6** livrée (menu Plus et écran
 | 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | **Livrée — recette visuelle sur appareil NON TESTÉE** | — |
 | 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | **Livrée — test terrain NON TESTÉ** | — |
 | 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | **Livrée — test terrain NON TESTÉ** | — |
-| 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | **Livrée (cœur) — natif NON TESTÉ** | Reste : replanification auto, alarmes exactes |
+| 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | **Livrée — natif NON TESTÉ** | Replanification auto et alarmes exactes terminées en phase 7 |
 | 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | **Livrée — recette visuelle et RTL natif NON TESTÉS** | Contenus client toujours manquants (B-04/B-05/B-08) |
-| 7 | Tests (unitaires, intégration, terrain), qualité, `expo-doctor`, builds EAS, docs publication | À venir | — |
-| 8 | Recette finale contre la définition de terminé, tableau exigence/preuve, corrections | À venir | — |
+| 7 | Tests (unitaires, intégration, terrain), qualité, `expo-doctor`, builds EAS, docs publication | **Livrée pour l'exécutable** (tests, qualité, docs, `eas.json`) — builds EAS bloqués B-09 | Recette terrain NON TESTÉE |
+| 8 | Recette finale contre la définition de terminé, tableau exigence/preuve, corrections | **Livrée (rapport)** — recette visuelle sur appareil NON TESTÉE | `docs/RECETTE.md` |
 
 ## Phase 1 — audit (22/12/2026)
 
@@ -286,3 +286,41 @@ export_exit=0
 ### Prochaine étape
 
 Phase 7 (qualité, builds EAS, documentation de publication) après validation utilisateur de cette phase 6 ; les points restants de la phase 5 (replanification auto, alarmes exactes Android) restent ouverts.
+
+## Phase 7–8 — qualité, documentation, recette finale (22/12/2026)
+
+### Fait
+
+- **Reste de la phase 5** :
+  - `src/prayer/alertScheduler.ts` : canal Android, planification de la fenêtre glissante, **nouvelle tentative par notification** (2 essais) et comptage des échecs, autorisation des **alarmes exactes** Android 12+ (lecture et demande système), contrôle de la permission de notification.
+  - `src/prayer/PrayerProvider.tsx` : **replanification automatique** à l'ouverture et à chaque retour au premier plan quand les alertes sont activées et une ville choisie ; échec silencieux retenté plus tard.
+  - `app/priere/alertes.tsx` : utilise le planificateur partagé, affiche les échecs de planification et la section « alarmes exactes » avec action réelle selon l'état (accordées / refusées / indisponibles).
+- **Cohérence i18n** : la date de l'écran Prière n'utilise plus `toLocaleDateString('fr-FR')` (ICU non garanti sous Hermes, mois français en interface arabe) mais `formatDate` JJ/MM/AAAA, sans dépendance ICU.
+- **Accessibilité** : `useReduceMotion` est désormais consommé par la pile de navigation et la modale du lecteur. `__tests__/contrast.test.ts` vérifie 28 paires WCAG AA (texte ≥ 4,5:1, composants ≥ 3:1). Audit et limites dans `docs/ACCESSIBILITE.md`.
+- **Permissions** : revue de la chaîne complète (notifications, alarmes exactes, audio arrière-plan, localisation, micro non demandé) dans `docs/PERMISSIONS.md`.
+- **Documentation** : `README.md`, `docs/SETUP.md`, `docs/PUBLICATION.md`, `docs/LIMITES.md`, `docs/RECETTE.md`, `docs/ACCESSIBILITE.md`, `docs/PERMISSIONS.md`.
+- **Builds** : `eas.json` créé avec les profils `development`, `preview` et `production` ; les builds réels restent bloqués par l'absence de comptes/identifiants (B-09).
+- **Recette finale** : tableau exigence → statut → preuve dans `docs/RECETTE.md`, matrice des 20 écrans, langues, thèmes et états. Toute la recette visuelle sur appareil reste marquée **NON TESTÉE**.
+- **Tests ajoutés** : `prayer-alerts.test.tsx` (planification, reprise, échec, alarmes exactes, permission, replanification au premier plan), `contrast.test.ts` (contrastes), `prayer-screens.test.tsx` (navigation 10–14).
+
+### Vérifications exécutées
+
+```text
+npm run typecheck   → tsc_exit=0
+npm run lint        → lint_exit=0
+npm test -- --ci    → 25 suites, 207 tests passed
+npx jest --coverage → lignes 79,05 % · instructions 76,46 % · branches 67,44 % · fonctions 72,23 %
+npx expo-doctor     → 20/20 checks passed
+npx expo export --platform android → bundle Metro construit (export_exit=0)
+```
+
+### Non testé / bloqué
+
+- Builds EAS, installation APK/AAB/IPA, soumission stores : **BLOQUÉ B-09** (comptes et identifiants).
+- Recette sur téléphone : audio réel, 30 min écran verrouillé, mode avion, permissions refusées, capteur Qibla, notifications réelles, téléchargements, partage, RTL natif, rendu des 20 écrans en clair/sombre FR/AR : **NON TESTÉ B-12/B-14**.
+- Horaires comparés à la référence locale : **BLOQUÉ B-07**.
+- Contenus officiels (logo, contacts, À propos, Adhan, confidentialité) : **BLOQUÉS B-03 à B-08**.
+
+### Prochaine étape
+
+Exécuter la recette sur appareils réels et les builds EAS dès que les comptes (B-09), l'environnement de test (B-12) et les contenus officiels sont fournis. Le dépôt GitHub distant est préparé localement.

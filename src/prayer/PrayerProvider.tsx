@@ -8,7 +8,9 @@ import {
   useState,
   type PropsWithChildren,
 } from 'react';
+import { AppState } from 'react-native';
 
+import { useI18n } from '@/i18n/I18nProvider';
 import {
   createDefaultPrayerPreferences,
   loadPrayerPreferences,
@@ -18,6 +20,8 @@ import {
 } from '@/storage/prayer';
 import type { PrayerMadhabName, PrayerMethodName } from '../../config/stations/types';
 
+import { buildAlertContent } from './alertContent';
+import { canScheduleAlerts, ensurePrayerChannel, reschedulePrayerAlerts } from './alertScheduler';
 import {
   computePrayerTimes,
   toDateKey,
@@ -43,10 +47,12 @@ const PrayerContext = createContext<PrayerContextValue | null>(null);
 
 /** Préférences de prière (ville, méthode, madhab, alertes) + horaires du jour calculés localement. */
 export function PrayerProvider({ children }: PropsWithChildren) {
+  const { t } = useI18n();
   const [preferences, setPreferences] = useState<PrayerPreferences>(createDefaultPrayerPreferences);
   const [hydrated, setHydrated] = useState(false);
   const [storageError, setStorageError] = useState(false);
   const preferencesRef = useRef<PrayerPreferences>(preferences);
+  const reschedulingRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -119,6 +125,52 @@ export function PrayerProvider({ children }: PropsWithChildren) {
   }, [preferences.city, preferences.method, preferences.madhab, dateKey]);
 
   const calculationError = preferences.city !== null && todayTimes === null;
+
+  // Replanification automatique de la fenêtre glissante de 7 jours à l'ouverture
+  // et à chaque retour au premier plan (les alertes anciennes seraient perdues sinon).
+  useEffect(() => {
+    if (!hydrated) return;
+    const city = preferences.city;
+    if (!preferences.alertsEnabled || city === null) return;
+    let cancelled = false;
+
+    const run = async (): Promise<void> => {
+      if (reschedulingRef.current || cancelled) return;
+      reschedulingRef.current = true;
+      try {
+        if (!(await canScheduleAlerts())) return;
+        await ensurePrayerChannel(t('alerts.channelName'), t('alerts.channelDescription'));
+        await reschedulePrayerAlerts({
+          city,
+          settings: { method: preferences.method, madhab: preferences.madhab },
+          prayers: preferences.alertPrayers,
+          now: new Date(),
+          buildContent: (alert) => buildAlertContent(alert, t),
+        });
+      } catch {
+        // Échec silencieux : nouvelle tentative à la prochaine ouverture ou au retour au premier plan.
+      } finally {
+        reschedulingRef.current = false;
+      }
+    };
+
+    void run();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void run();
+    });
+    return () => {
+      cancelled = true;
+      subscription.remove();
+    };
+  }, [
+    hydrated,
+    preferences.alertsEnabled,
+    preferences.city,
+    preferences.method,
+    preferences.madhab,
+    preferences.alertPrayers,
+    t,
+  ]);
 
   const value = useMemo<PrayerContextValue>(
     () => ({

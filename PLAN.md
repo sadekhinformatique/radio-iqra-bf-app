@@ -1,8 +1,8 @@
 # PLAN.md — Application mobile RADIO IQRA BF
 
-> **Statut : PHASE 1 LIVRÉE — EN ATTENTE DE VALIDATION UTILISATEUR.**
-> Aucun code applicatif (écrans, navigation, audio) n'a été écrit. Aucun projet Expo n'a été initialisé.
-> Ce document est le contrat de travail à valider avant la phase 2.
+> **Statut : phases 1 à 8 exécutées dans le code ; recette sur appareil et publication NON TESTÉES / BLOQUÉES.**
+> Le journal détaillé, les preuves d'exécution et les limites actuelles sont dans `SUIVI.md`,
+> `docs/RECETTE.md` et `docs/LIMITES.md`. Ce document reste le contrat de réalisation de référence.
 > Date : 22/12/2026 · Workspace : `C:\Users\HP\Pictures\maquette radio validé` · Dossier cible : `radio-iqra-bf-app\`
 
 ---

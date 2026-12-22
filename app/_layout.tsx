@@ -16,6 +16,7 @@ import { PrayerProvider } from '@/prayer/PrayerProvider';
 import { SettingsProvider, useSettings } from '@/settings/SettingsProvider';
 import { fontAssets } from '@/theme/fonts';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
+import { useReduceMotion } from '@/ui';
 
 // Le splash natif reste visible tant que les polices et les réglages ne sont pas prêts.
 SplashScreen.preventAutoHideAsync().catch(() => {
@@ -66,6 +67,7 @@ function AppShell() {
   const { hydrated } = useSettings();
   const { isRTL } = useI18n();
   const { colors, scheme } = useTheme();
+  const reduceMotion = useReduceMotion();
 
   useEffect(() => {
     if (hydrated) {
@@ -92,7 +94,7 @@ function AppShell() {
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.surface },
-          animation: 'fade',
+          animation: reduceMotion ? 'none' : 'fade',
         }}
       >
         <Stack.Screen name="index" options={{ animation: 'none' }} />
@@ -100,7 +102,10 @@ function AppShell() {
         <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
         <Stack.Screen
           name="player"
-          options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+          options={{
+            presentation: 'modal',
+            animation: reduceMotion ? 'none' : 'slide_from_bottom',
+          }}
         />
       </Stack>
     </View>

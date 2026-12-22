@@ -10,14 +10,21 @@ export function formatClock(value: number | Date): string {
   return `${hours}:${minutes}`;
 }
 
+/** Date locale JJ/MM/AAAA (sans dépendance ICU). */
+export function formatDate(value: number | Date): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '--/--/----';
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = String(date.getFullYear());
+  return `${day}/${month}/${year}`;
+}
+
 /** Date et heure locales JJ/MM/AAAA HH:mm (sans dépendance ICU). */
 export function formatDateTime(value: number | Date): string {
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '--/--/---- --:--';
-  const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const year = String(date.getFullYear());
-  return `${day}/${month}/${year} ${formatClock(date)}`;
+  return `${formatDate(date)} ${formatClock(date)}`;
 }
 
 /**
