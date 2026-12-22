@@ -31,8 +31,8 @@ describe('configuration station (valeurs réelles, aucun secret)', () => {
     }
   });
 
-  it('masque les éléments client non fournis (domaine mort, contacts, logos, confidentialité)', () => {
-    expect(radioIqraBf.websiteUrl).toBeNull();
+  it('expose la page publique réelle et masque les éléments client non fournis', () => {
+    expect(radioIqraBf.websiteUrl).toBe('https://a10.asurahosting.com/public/radio_iqra_bf');
     expect(radioIqraBf.assets.logoLight).toBeNull();
     expect(radioIqraBf.assets.logoDark).toBeNull();
     expect(radioIqraBf.contact).toEqual({ email: null, phone: null, address: null });

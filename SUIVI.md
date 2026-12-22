@@ -339,4 +339,7 @@ Exécuter la recette sur appareils réels et les builds EAS dès que les comptes
 - **Compatibilité web** : confirmations via `confirmAction` (Alert est un no-op sur react-native-web), téléchargement masqué avec message honnête, alertes de prière remplacées par un état explicatif, planification automatique ignorée sur le web.
 - **Déploiement** : dépôt public `radio-iqra-bf-pwa` + GitHub Pages → `https://sadekhinformatique.github.io/radio-iqra-bf-pwa/`. Chargée dans le navigateur interne : catalogue réel de 10 émissions affiché.
 - **APK** : workflow GitHub Actions `.github/workflows/android-apk.yml` (prebuild + `assembleDebug`, artefact `radio-iqra-bf-debug-apk`) ; build cloud à exécuter.
+- **Logo officiel** fourni par la radio : intégré dans `BrandMark`, l'icône native, l'icône adaptative, le splash, le favicon et les icônes PWA (`scripts/build-brand-assets.py`) ; B-03/B-13 résolus.
+- **Page publique officielle** `https://a10.asurahosting.com/public/radio_iqra_bf` fournie : utilisée comme site dans la configuration (B-10 contourné).
+- **Accès API AzuraCast** fourni pour vérification : la médiathèque expose bien durée, date d'upload et pochette par fichier ; l'API publique on-demand ne les expose toujours pas (B-11). La clé n'est stockée dans aucun fichier du dépôt.
 - **Non testé** : installation de la PWA sur le téléphone (Android/iOS), exécution du workflow APK, installation de l'APK et parcours de recette sur appareil.

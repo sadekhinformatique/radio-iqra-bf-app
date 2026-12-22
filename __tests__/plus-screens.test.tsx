@@ -121,8 +121,12 @@ describe('menu Plus et écrans de contenu (15–20)', () => {
     await waitFor(() => expect(screen.getByTestId('about-description')).toBeTruthy());
     expect(screen.getByText(/RADIO IQRA TV/)).toBeTruthy();
     expect(screen.getByText('Texte fourni par la station via son API publique.')).toBeTruthy();
-    // Le domaine radioiqraburkina.com est mort (B-10) : aucun lien de site officiel.
-    expect(screen.queryByTestId('about-website')).toBeNull();
+    // Page publique officielle fournie ; le domaine mort n'est jamais utilisé.
+    expect(screen.getByTestId('about-website')).toBeTruthy();
+    expect(
+      screen.getByText('https://a10.asurahosting.com/public/radio_iqra_bf'),
+    ).toBeTruthy();
+    expect(screen.queryByText(/radioiqraburkina\.com/)).toBeNull();
   });
 
   it('gère le stockage local depuis Paramètres avec confirmation réelle', async () => {

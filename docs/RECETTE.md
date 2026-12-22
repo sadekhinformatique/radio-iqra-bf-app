@@ -11,7 +11,7 @@ Statuts : **Livré** (code + contrôle automatisé), **Partiel**, **NON TESTÉ**
 | 20 écrans réels avec états chargement/vide/erreur/hors ligne | **Livré** (code) — recette visuelle **NON TESTÉE** | `app/` (20 routes), tests d'intégration Expo Router, § 2 |
 | Bilingue FR/AR RTL complet | **Livré** (dictionnaires + direction) — rendu natif **NON TESTÉ** | `src/i18n/`, `__tests__/i18n.test.ts`, rendu AR des écrans Plus, `docs/ACCESSIBILITE.md` |
 | Thèmes clair/sombre complets | **Livré** (tokens + tests) — rendu **NON TESTÉ** | `src/theme/tokens.ts`, `__tests__/tokens.test.ts`, `__tests__/contrast.test.ts` |
-| Identité fidèle, polices embarquées sans CDN | **Partiel** : polices et icônes locales ; logo officiel manquant | `assets/fonts/` + licences OFL, `BLOCAGES.md` B-03/B-13 |
+| Identité fidèle, polices embarquées sans CDN | **Livré** : logo officiel fourni et décliné, polices et icônes locales | `assets/images/logo-official*`, `scripts/build-brand-assets.py`, `assets/fonts/` + licences |
 | Aucun `expo-av`, `any`, secret | **Livré** | `grep` (0 occurrence applicative), `tsc --noEmit`, `config/stations` sans clé |
 | Audio global unique, badge EN DIRECT véridique | **Livré** (machine + tests) — audio réel **NON TESTÉ** | `src/audio/`, `__tests__/player-machine.test.ts`, `audio-provider.test.tsx`, `mini-player.test.tsx` |
 | 30 min écran verrouillé Android | **NON TESTÉ** | Procédure : `SUIVI.md` phase 3 |
@@ -92,8 +92,8 @@ npx expo export --platform android → bundle Metro construit
 ## 6. Reste bloqué ou non testé
 
 - Builds EAS et publication : **Bloqué** B-09 (comptes/identifiants).
-- Logos, contacts, texte « À propos », Adhan, méthode de prière, politique de confidentialité :
-  **Bloqué** B-03/B-04/B-05/B-06/B-07/B-08.
+- Contacts, texte « À propos » éditorial, Adhan, méthode de prière, politique de confidentialité :
+  **Bloqué** B-04/B-05/B-06/B-07/B-08.
 - Toute la recette sur appareil (audio, notifications, capteurs, RTL natif, téléchargements,
   partage, 30 minutes en arrière-plan, mode avion, permissions) : **NON TESTÉ** B-12/B-14.
 - Dépôts GitHub publiés : source `https://github.com/sadekhinformatique/radio-iqra-bf-app`

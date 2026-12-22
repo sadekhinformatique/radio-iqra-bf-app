@@ -25,7 +25,8 @@ export const radioIqraBf: StationConfig = {
     preferred: 'hls',
     fallback: 'mp3',
   },
-  websiteUrl: null,
+  // Page publique officielle fournie par la radio (l'ancien domaine radioiqraburkina.com est mort).
+  websiteUrl: 'https://a10.asurahosting.com/public/radio_iqra_bf',
   qibla: {
     // Coordonnées géographiques de la Kaaba (Makkah) — repère géodésique public.
     kaabaLat: 21.4225,
