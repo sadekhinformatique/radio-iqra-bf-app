@@ -1,0 +1,34 @@
+# Dépendances / build Expo
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+
+# Sorties natives générées (Continuous Native Generation)
+/android/
+/ios/
+*.apk
+*.aab
+*.ipa
+
+# Secrets et signatures
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Divers
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
