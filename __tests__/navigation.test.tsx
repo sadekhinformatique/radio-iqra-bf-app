@@ -1,17 +1,22 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { beforeEach, describe, expect, it } from '@jest/globals';
-import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, waitFor, act } from 'expo-router/testing-library';
 import { I18nManager } from 'react-native';
 
 import { SETTINGS_STORAGE_KEY, type AppSettings } from '@/storage/settings';
 
+import { fakePlayer, resetFakeAudio, setFakeStatus } from './fakes/expo-audio';
+import { resetFakeNetwork } from './fakes/expo-network';
 import { FR_SETTINGS, seedSettings } from './test-utils';
+import { activeStation } from '../config/stations';
 
 const ROUTER_OPTIONS = { initialUrl: '/' } as const;
 
 describe('navigation Expo Router — démarrage, garde d’onboarding et onglets', () => {
   beforeEach(async () => {
     await AsyncStorage.clear();
+    resetFakeAudio();
+    resetFakeNetwork();
     if (I18nManager.isRTL) {
       // Les tests supposent un appareil en LTR (français).
       I18nManager.forceRTL(false);
@@ -127,5 +132,46 @@ describe('navigation Expo Router — démarrage, garde d’onboarding et onglets
     await renderRouter('app', { initialUrl: '/route-inexistante' });
     await waitFor(() => expect(screen.getByTestId('screen-not-found')).toBeTruthy());
     expect(screen.getByTestId('not-found')).toBeTruthy();
+  });
+
+  it('l’accueil ne montre EN DIRECT qu’après lecture réelle du flux', async () => {
+    await seedSettings(FR_SETTINGS);
+    await renderRouter('app', { initialUrl: '/direct' });
+    await waitFor(() => expect(screen.getByTestId('screen-direct')).toBeTruthy());
+
+    expect(screen.queryByText('EN DIRECT')).toBeNull();
+    expect(screen.getByTestId('home-status-pill')).toHaveTextContent('PRÊT');
+
+    await fireEvent.press(screen.getByTestId('home-play-button'));
+    expect(fakePlayer.replace).toHaveBeenCalledWith({ uri: activeStation.streams.hls });
+    expect(screen.queryByText('EN DIRECT')).toBeNull();
+
+    await act(async () => {
+      setFakeStatus({ playing: true, isLoaded: true });
+    });
+    await waitFor(() => expect(screen.getAllByText('EN DIRECT').length).toBeGreaterThan(0));
+  });
+
+  it('aucun texte de prototype ni fausse barre d’état sur l’accueil', async () => {
+    await seedSettings(FR_SETTINGS);
+    await renderRouter('app', { initialUrl: '/direct' });
+    await waitFor(() => expect(screen.getByTestId('screen-direct')).toBeTruthy());
+    for (const forbidden of ['Prototype', 'Aperçu', 'Écran préparé', '9:41']) {
+      expect(screen.queryByText(new RegExp(forbidden, 'i'))).toBeNull();
+    }
+  });
+
+  it('le mini-lecteur ouvre le lecteur plein écran puis le referme', async () => {
+    await seedSettings(FR_SETTINGS);
+    const router = await renderRouter('app', { initialUrl: '/direct' });
+    await waitFor(() => expect(screen.getByTestId('mini-player')).toBeTruthy());
+
+    await fireEvent.press(screen.getByTestId('mini-player-open'));
+    await waitFor(() => expect(router.getPathname()).toBe('/player'));
+    expect(screen.getByTestId('screen-player')).toBeTruthy();
+    expect(screen.queryByText('EN DIRECT')).toBeNull();
+
+    await fireEvent.press(screen.getByTestId('player-close'));
+    await waitFor(() => expect(router.getPathname()).toBe('/direct'));
   });
 });

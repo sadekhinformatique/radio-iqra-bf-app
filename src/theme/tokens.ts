@@ -48,6 +48,7 @@ export interface ThemeColors {
   /** Fond des surfaces toujours sombres (lecteur, mini-lecteur, en-tête). */
   darkSurface: string;
   darkSurfaceContainer: string;
+  darkSurfaceContainerHigh: string;
   darkOnSurface: string;
   darkOnSurfaceVariant: string;
   darkOutline: string;
@@ -94,6 +95,7 @@ export const lightColors: ThemeColors = {
   onErrorContainer: '#410002',
   darkSurface: '#101C19',
   darkSurfaceContainer: '#152320',
+  darkSurfaceContainerHigh: '#1E2E2A',
   darkOnSurface: '#F5F4EF',
   darkOnSurfaceVariant: '#BCCAC4',
   darkOutline: '#86948F',
@@ -126,6 +128,7 @@ export const darkColors: ThemeColors = {
   onErrorContainer: '#FFDAD6',
   darkSurface: '#101C19',
   darkSurfaceContainer: '#152320',
+  darkSurfaceContainerHigh: '#1E2E2A',
   darkOnSurface: '#F5F4EF',
   darkOnSurfaceVariant: '#BCCAC4',
   darkOutline: '#86948F',

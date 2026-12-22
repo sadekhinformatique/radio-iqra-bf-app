@@ -1,4 +1,9 @@
-import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  type AccessibilityState,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius } from '@/theme/tokens';
@@ -11,6 +16,7 @@ export interface IconButtonProps {
   /** Libellé accessible obligatoire (le bouton n'a pas de texte visible). */
   accessibilityLabel: string;
   accessibilityHint?: string;
+  accessibilityState?: AccessibilityState;
   size?: number;
   iconSize?: number;
   color?: string;
@@ -27,6 +33,7 @@ export function IconButton({
   onPress,
   accessibilityLabel,
   accessibilityHint,
+  accessibilityState,
   size = layout.touchMin,
   iconSize = 24,
   color,
@@ -47,7 +54,7 @@ export function IconButton({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, ...accessibilityState }}
       style={({ pressed }) => [
         {
           width: dimension,

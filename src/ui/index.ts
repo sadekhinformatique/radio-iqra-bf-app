@@ -9,6 +9,7 @@ export { Divider, type DividerProps } from './Divider';
 export { Icon, type IconName, type IconProps } from './Icon';
 export { IconButton, type IconButtonProps } from './IconButton';
 export { ListItem, type ListItemProps } from './ListItem';
+export { MiniPlayer } from './MiniPlayer';
 export { Motif, type MotifProps } from './Motif';
 export { Screen, type ScreenProps } from './Screen';
 export {
@@ -18,5 +19,7 @@ export {
 } from './SegmentedControl';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { StateView, type StateKind, type StateViewProps } from './StateView';
+export { StatusPill, type StatusPillProps, type StatusPillTone } from './StatusPill';
 export { TextField, type TextFieldProps } from './TextField';
+export { VolumeControl, type VolumeControlProps } from './VolumeControl';
 export { useReduceMotion } from './useReduceMotion';

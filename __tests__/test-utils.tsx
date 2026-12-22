@@ -3,6 +3,8 @@ import { render, type RenderOptions, type RenderResult } from '@testing-library/
 import type { ReactElement, ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { StationProvider } from '@/api/StationProvider';
+import { AudioProvider } from '@/audio/AudioProvider';
 import { I18nProvider } from '@/i18n/I18nProvider';
 import { SettingsProvider } from '@/settings/SettingsProvider';
 import { type AppSettings, SETTINGS_STORAGE_KEY } from '@/storage/settings';
@@ -27,12 +29,17 @@ export async function seedSettings(settings: Partial<AppSettings> & Pick<AppSett
   await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ ...FR_SETTINGS, ...settings }));
 }
 
+/** Même empilement de providers que la racine réelle de l'application. */
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <SafeAreaProvider>
       <SettingsProvider>
         <I18nProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <StationProvider>
+              <AudioProvider>{children}</AudioProvider>
+            </StationProvider>
+          </ThemeProvider>
         </I18nProvider>
       </SettingsProvider>
     </SafeAreaProvider>

@@ -1,7 +1,7 @@
 # SUIVI — journal des phases
 
 Projet : application mobile **RADIO IQRA BF** (React Native / Expo / TypeScript).
-Dernière mise à jour : 22/12/2026 — fin de la **phase 2** (initialisation Expo, design system natif, i18n, thèmes, navigation). Phase 1 validée par l'utilisateur.
+Dernière mise à jour : 22/12/2026 — fin de la **phase 3** (lecteur audio global, direct, plein écran, mini-lecteur). Phases 1 et 2 livrées ; tests terrain toujours bloqués par l'absence d'appareil (B-12).
 
 ## Vue d'ensemble
 
@@ -9,7 +9,7 @@ Dernière mise à jour : 22/12/2026 — fin de la **phase 2** (initialisation Ex
 |---|---|---|---|
 | 1 | Audit, documentation, appels API réels, preuves, contrats Types/Zod, `PLAN.md` | **Livrée — validée** | Gate phase 2 levé |
 | 2 | Initialisation Expo + design system natif + i18n FR/AR RTL + thèmes + navigation | **Livrée — recette visuelle sur appareil NON TESTÉE** | — |
-| 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | À venir | — |
+| 3 | Lecteur audio global (`expo-audio`), direct, plein écran, mini-lecteur, arrière-plan | **Livrée — test terrain NON TESTÉ** | — |
 | 4 | Émissions on-demand, détail, recherche, favoris, téléchargements hors ligne | À venir | — |
 | 5 | Horaires de prière, ville/calcul, alertes locales, Qibla, calibration | À venir | — |
 | 6 | Menu Plus, Contact, À propos, Paramètres, Langue, Confidentialité, états manquants | À venir | — |
@@ -106,4 +106,49 @@ Couverture des tests (9 suites) : tokens clair/sombre et typographies FR/AR ; di
 
 ### Prochaine étape
 
-Phase 3 : client API + hooks `nowplaying`/`ondemand` (Zod depuis `src/api/contracts.ts`), `AudioProvider` unique `expo-audio` (HLS prioritaire, repli MP3, machine d'états, métadonnées écran verrouillé, arrière-plan), écrans 03 (6 états réels), 04 plein écran, 05 mini-lecteur global et badge EN DIRECT véridique ; puis test terrain Android obligatoire.
+## Phase 3 — lecteur audio global, direct, plein écran, mini-lecteur (22/12/2026)
+
+### Fait
+
+- **Couche API** (`src/api/`) : client `fetchJson` HTTPS uniquement, délai maximal 15 s (`AbortController`), erreurs typées (`invalid-url`, `http`, `invalid-payload`, `timeout`, `aborted`, `network`) ; `fetchNowPlaying` et `fetchOnDemand` valident chaque réponse avec les schémas Zod de `src/api/contracts.ts` (aucun payload brut transmis à l'interface) ; caches versionnés `iqra.cache.nowplaying.v1` / `iqra.cache.ondemand.v1` (relecture validée, corruption ignorée) ; `StationProvider` (métadonnées du direct partagées, rafraîchies toutes les 30 s quand l'app est active et en ligne, cache affiché avec son horodatage, statut honnête `loading|success|stale|error|offline`) ; `useOnDemandCatalog` (cache + rafraîchissement, consommé par l'écran Émissions en phase 4).
+- **Machine d'états pure** (`src/audio/playerMachine.ts`) : `idle|connecting|playing|paused|ended|error|offline`, origine `live|on-demand`, flux `hls|mp3`, repli tenté une seule fois ; sélecteurs `isLiveBadgeVisible`, `toHomeStatus`, `toPlayerBadge`. Invariant testé : EN DIRECT est vrai **uniquement** si phase `playing` ET origine `live`.
+- **`AudioProvider` unique** (`src/audio/AudioProvider.tsx`, `expo-audio` seul) : un seul lecteur pour toute l'application, HLS prioritaire (`hls_is_default`), repli automatique MP3 sur erreur ou après 15 s de connexion, machine d'états pilotée par les statuts réels du lecteur, mode arrière-plan (`shouldPlayInBackground`, `interruptionMode: 'doNotMix'`, `playsInSilentMode`), métadonnées d'écran verrouillé (`setActiveForLockScreen`, `isLiveStream` pour le direct, contrôles de seek pour l'on-demand, mise à jour du titre à l'antenne), permission de notification Android demandée à la première lecture, volume 0–1.
+- **Écran 03 Accueil Direct** (`app/(tabs)/direct.tsx`) : carte direct avec les 6 états réels (prêt, connexion, EN DIRECT, pause, erreur, hors ligne), action honnête par état (jouer, annuler la connexion, pause, reprendre, réessayer, bouton désactivé hors ligne), note « qualité de secours MP3 » quand le repli est actif, section « À l'antenne » branchée sur l'API (chargement/vide/erreur/hors ligne avec horodatage du cache et bouton Réessayer réel), accès rapides Émissions/Prière, bascule de thème réelle.
+- **Écran 04 Lecteur plein écran** (`app/player.tsx`) : surface toujours sombre conforme aux maquettes 04/04b/04c/04d/04e, badge d'état véridique, illustration circulaire avec motif octogonal, variantes erreur/hors ligne compactes, titre/sous-titre dynamiques (direct, émission, connexion, pause, terminé, erreur, hors ligne), partage natif, bouton principal contextuel (lire/pause/annuler/réessayer), panneau d'informations de source réel, contrôle de volume accessible (piste +/−, actions accessibilité).
+- **Écran 05 Mini-lecteur global** (`src/ui/MiniPlayer.tsx`) : 64 px au-dessus de la barre d'onglets sur tous les onglets, état réel, badge EN DIRECT uniquement en lecture réelle, titre dynamique (antenne, émission, connexion, pause, erreur, hors ligne, prêt), ouverture du lecteur plein écran, action principale contextualisée (lancer/pause/reprendre/réessayer), cibles ≥ 48 px.
+- i18n : clés ajoutées FR/AR (`home.themeToggleA11y`, `mini.ready`, `mini.ended`, `player.volumeDownA11y`, `player.volumeUpA11y`, `player.volumeValue`, `player.shareError`), dictionnaires toujours à égalité de clés.
+- Tests : `player-machine` (transitions, repli unique, timeout, on-demand, hors ligne, invariant du badge), `api-client` (erreurs typées, timeout, annulation, validation Zod sur preuves réelles), `nowplaying-cache`, `ondemand` (cache, hook), `audio-provider` (lecture, pause, reprise, repli, émission, hors ligne, écran verrouillé, volume), `mini-player` (badge et états), navigation (EN DIRECT seulement après lecture, absence de textes prototype, ouverture/fermeture du lecteur).
+
+### Vérifications exécutées (22/12/2026)
+
+```text
+--- npx tsc --noEmit
+tsc_exit=0
+--- npm run lint
+> radio-iqra-bf-app@0.1.0 lint
+> eslint .
+lint_exit=0
+--- npx jest --ci
+Test Suites: 15 passed, 15 total
+Tests:       125 passed, 125 total
+--- npx expo-doctor
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+doctor_exit=0
+--- npx expo export --platform android
+android bundles (1): _expo/static/js/android/entry-f95053d31dd1420595db2c7c12caa05c.hbc (3.9MB)
+export_exit=0
+```
+
+### Non testé à ce stade (NON TESTÉ)
+
+- **Lecture audio réelle, HLS et repli MP3 sur appareil** (B-14) : le lecteur, le repli et la machine d'états sont testés avec un double Jest, jamais avec un flux réel. Procédure téléphone (build de développement, pas Expo Go) : lancer le direct, vérifier le son ; couper le Wi-Fi puis les données et vérifier l'état hors ligne/erreur ; rétablir le réseau et Réessayer.
+- **Arrière-plan, écran verrouillé, 30 minutes de lecture** : métadonnées et contrôles système à vérifier sur Android et iOS (titre, pause/reprise depuis l'écran verrouillé, survie 30 min, notification média Android 13+). Procédure : lancer le direct, verrouiller l'écran 30 min, contrôler la notification, mettre en pause/reprendre depuis le verrouillage.
+- **Interruption par appel ou autre application audio** : à vérifier sur appareil (`doNotMix`).
+- **Permission de notification Android** : boîte de dialogue réelle non exécutable ici.
+- **Rendu visuel** des écrans 03/04/05 (clair/sombre, FR/AR RTL) : toujours sans appareil ni SDK (B-12). Détail : chaque état peut être forcé en coupant le réseau ou en arrêtant le flux ; les états de chargement/erreur doivent être observés, jamais simulés.
+- **Qibla/Prière/Émissions/Plus** : squelettes des phases 4 à 6.
+
+### Prochaine étape
+
+Phase 4 : écrans 06 catalogue (consomme `useOnDemandCatalog`), 07 détail, 08 recherche locale + récents, 09 favoris/hors ligne ; téléchargements `expo-file-system` (progression réelle, annulation, suppression, réconciliation) et lecture locale hors ligne ; bascule direct ↔ émission sur le lecteur unique ; tests des hooks, de la recherche et des téléchargements, puis tests terrain.
