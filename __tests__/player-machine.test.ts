@@ -72,6 +72,19 @@ describe('machine du lecteur unique', () => {
     expect(toPlayerBadge(playing)).toBe('live');
   });
 
+  it('peut démarrer directement en MP3 (web) sans tenter un second repli', () => {
+    const connecting = run(initialPlayerState, [{ type: 'request-live', stream: 'mp3' }]);
+    expect(connecting.stream).toBe('mp3');
+    expect(connecting.fallbackAttempted).toBe(true);
+
+    const failed = reducePlayer(connecting, {
+      type: 'status',
+      status: { ...CONNECTING, error: 'flux indisponible' },
+    });
+    expect(failed.state.phase).toBe('error');
+    expect(failed.fallback).toBe(false);
+  });
+
   it('retire EN DIRECT dès la pause et ne le remet qu’après lecture réelle', () => {
     const playing = run(initialPlayerState, [
       { type: 'request-live' },

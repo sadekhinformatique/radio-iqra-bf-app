@@ -57,7 +57,7 @@ export interface PlaybackSnapshot {
 }
 
 export type PlayerEvent =
-  | { type: 'request-live' }
+  | { type: 'request-live'; stream?: LiveStream }
   | { type: 'request-track'; track: TrackInfo }
   | { type: 'status'; status: PlaybackSnapshot }
   | { type: 'fallback-timeout' }
@@ -77,13 +77,14 @@ export interface PlayerTransition {
 function noop(state: PlayerState): PlayerTransition {
   return { state, fallback: false };
 }
-function requestLive(): PlayerTransition {
+function requestLive(stream: LiveStream = 'hls'): PlayerTransition {
   return {
     state: {
       phase: 'connecting',
       origin: 'live',
-      stream: 'hls',
-      fallbackAttempted: false,
+      stream,
+      // En démarrant directement en MP3 (web), il n'y a plus de repli à tenter.
+      fallbackAttempted: stream === 'mp3',
       track: null,
     },
     fallback: false,
@@ -107,7 +108,7 @@ function requestTrack(track: TrackInfo): PlayerTransition {
 export function reducePlayer(state: PlayerState, event: PlayerEvent): PlayerTransition {
   switch (event.type) {
     case 'request-live':
-      return requestLive();
+      return requestLive(event.stream);
 
     case 'request-track':
       return requestTrack(event.track);

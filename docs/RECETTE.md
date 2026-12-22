@@ -73,7 +73,7 @@ uniformément **NON TESTÉE** : aucun téléphone ni émulateur dans l'environne
 ```text
 npm run typecheck   → 0 erreur
 npm run lint        → 0 erreur
-npm test            → 26 suites, 209 tests passed
+npm test            → 26 suites, 210 tests passed
 npx jest --coverage → lignes 79,14 % · instructions 76,52 % · branches 67,55 % · fonctions 72,28 %
 npm run build:web   → export PWA dans dist/ (manifeste, service worker, 404.html, .nojekyll)
 npx expo-doctor     → 20/20 checks passed

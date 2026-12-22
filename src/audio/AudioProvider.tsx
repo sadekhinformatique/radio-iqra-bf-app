@@ -181,10 +181,14 @@ export function AudioProvider({ children }: PropsWithChildren) {
       return;
     }
     requestNotificationPermission();
-    apply({ type: 'request-live' });
-    loadSource(activeStation.streams.hls);
-    armFallback();
-  }, [apply, armFallback, isOffline, loadSource, requestNotificationPermission]);
+    // Le HLS adaptatif n'est lisible nativement que sur certains navigateurs :
+    // sur le web, démarrer directement sur le MP3 Icecast évite 15 s d'attente.
+    const stream = Platform.OS === 'web' ? 'mp3' : activeStation.streams.preferred;
+    apply({ type: 'request-live', stream });
+    loadSource(stream === 'mp3' ? activeStation.streams.mp3 : activeStation.streams.hls);
+    if (stream === 'hls') armFallback();
+    else clearFallback();
+  }, [apply, armFallback, clearFallback, isOffline, loadSource, requestNotificationPermission]);
 
   const playTrack = useCallback(
     (track: TrackInfo): void => {
