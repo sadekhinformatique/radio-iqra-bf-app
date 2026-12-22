@@ -124,7 +124,7 @@ publication est impossible.
 
 ## 7. Dépôt GitHub
 
-Le code est publié dans un dépôt **privé** :
+Le code est publié dans un dépôt **public** (nécessaire pour les runners GitHub Actions gratuits) :
 
 `https://github.com/sadekhinformatique/radio-iqra-bf-app`
 
@@ -135,13 +135,12 @@ git push            # publier les prochains commits
 git remote -v       # vérifier le remote
 ```
 
-La visibilité (privé → public) se change dans les réglages du dépôt GitHub, selon la décision de
-la radio. Ne jamais committer de clé, de keystore ou de fichier de credentials (déjà ignorés par
-`.gitignore`).
+La visibilité se change dans les réglages du dépôt GitHub. Ne jamais committer de clé, de keystore
+ou de fichier de credentials (déjà ignorés par `.gitignore`).
 
 ## 8. PWA (Android et iPhone)
 
-- Code source : dépôt privé `radio-iqra-bf-app`.
+- Code source : dépôt public `radio-iqra-bf-app`.
 - Build publié : dépôt public `radio-iqra-bf-pwa`
   (`https://github.com/sadekhinformatique/radio-iqra-bf-pwa`), servi par GitHub Pages :
   **https://sadekhinformatique.github.io/radio-iqra-bf-pwa/**

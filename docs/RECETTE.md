@@ -74,6 +74,7 @@ uniformément **NON TESTÉE** : aucun téléphone ni émulateur dans l'environne
 npm run typecheck   → 0 erreur
 npm run lint        → 0 erreur
 npm test            → 26 suites, 209 tests passed
+npx jest --coverage → lignes 79,14 % · instructions 76,52 % · branches 67,55 % · fonctions 72,28 %
 npm run build:web   → export PWA dans dist/ (manifeste, service worker, 404.html, .nojekyll)
 npx expo-doctor     → 20/20 checks passed
 npx expo export --platform android → bundle Metro construit
@@ -97,5 +98,5 @@ npx expo export --platform android → bundle Metro construit
 - Toute la recette sur appareil (audio, notifications, capteurs, RTL natif, téléchargements,
   partage, 30 minutes en arrière-plan, mode avion, permissions) : **NON TESTÉ** B-12/B-14.
 - Dépôts GitHub publiés : source `https://github.com/sadekhinformatique/radio-iqra-bf-app`
-  (privé) et PWA `https://github.com/sadekhinformatique/radio-iqra-bf-pwa` (public, GitHub Pages).
+  (public) et PWA `https://github.com/sadekhinformatique/radio-iqra-bf-pwa` (public, GitHub Pages).
 - APK Android : build cloud à exécuter, installation Play Protect à documenter sur téléphone.

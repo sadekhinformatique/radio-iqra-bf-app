@@ -67,8 +67,8 @@ Fournis par la radio ou ses ayants droit :
 
 ## Environnement de développement
 
-- Le dépôt GitHub `sadekhinformatique/radio-iqra-bf-app` est créé en mode **privé** ; sa visibilité
-  peut être modifiée par le propriétaire du compte.
+- Le dépôt GitHub `sadekhinformatique/radio-iqra-bf-app` est **public** (Actions GitHub gratuites
+  pour la compilation APK) ; aucun secret n'y est stocké.
 - Aucune `gh` CLI n'est installée sur le poste : les opérations Git passent par le remote HTTPS
   `origin` et le gestionnaire d'identifiants Windows.
 - Détail : `docs/PUBLICATION.md` §Dépôt GitHub.
