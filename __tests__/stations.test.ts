@@ -15,7 +15,7 @@ describe('configuration station (valeurs réelles, aucun secret)', () => {
     expect(radioIqraBf.name).toBe('RADIO IQRA BF');
     expect(radioIqraBf.shortcode).toBe('radio_iqra_bf');
     expect(nowPlayingEndpoint()).toBe('https://a10.asurahosting.com/api/nowplaying/524');
-    expect(onDemandEndpoint()).toBe('https://a10.asurahosting.com/api/ondemand/524');
+    expect(onDemandEndpoint()).toBe('https://a10.asurahosting.com/api/station/524/ondemand');
     expect(activeStation).toBe(radioIqraBf);
   });
 

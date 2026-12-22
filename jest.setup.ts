@@ -34,7 +34,7 @@ jest.mock('expo-notifications', () =>
 // Les tests de la couche API remplacent cette fonction par leurs propres scénarios.
 global.fetch = jest.fn(async (input: RequestInfo | URL) => {
   const url = String(input);
-  const payload = url.includes('/ondemand/')
+  const payload = url.includes('/ondemand')
     ? require('./docs/evidence/ondemand-524.json')
     : require('./docs/evidence/nowplaying-524.json');
   return { ok: true, status: 200, json: async () => payload };

@@ -12,7 +12,7 @@ Dernière mise à jour : 22/12/2026.
 |---|---|---|
 | `android.package` | provisoire : `com.anonymous.radioiqrabf` | identifiant définitif (ex. `bf.radioiqra.app`, décision client) |
 | `ios.bundleIdentifier` | absent | même identifiant inversé |
-| Compte Expo / projet EAS | `extra.eas.projectId: null` | compte Expo + `npx eas init` |
+| Compte Expo / projet EAS | aucun `projectId` configuré | compte Expo + `npx eas init` |
 | Google Play Console | — | compte développeur + fiche + clé de signature |
 | Apple Developer | — | compte + certificats/provisioning |
 | Politique de confidentialité | aucune URL (B-08) | document juridique + URL publique |
@@ -138,3 +138,26 @@ git remote -v       # vérifier le remote
 La visibilité (privé → public) se change dans les réglages du dépôt GitHub, selon la décision de
 la radio. Ne jamais committer de clé, de keystore ou de fichier de credentials (déjà ignorés par
 `.gitignore`).
+
+## 8. PWA (Android et iPhone)
+
+- Code source : dépôt privé `radio-iqra-bf-app`.
+- Build publié : dépôt public `radio-iqra-bf-pwa`
+  (`https://github.com/sadekhinformatique/radio-iqra-bf-pwa`), servi par GitHub Pages :
+  **https://sadekhinformatique.github.io/radio-iqra-bf-pwa/**
+- Mise à jour : `npm run build:web`, puis pousser le contenu de `dist/` sur la branche `main` du
+  dépôt `radio-iqra-bf-pwa`.
+- Installation : Chrome/Android → « Installer l'application » ; Safari/iOS → « Sur l'écran
+  d'accueil ». Aucun magasin, aucun Play Protect.
+- Limites : pas d'alertes de prière planifiées, pas de téléchargements hors ligne, arrière-plan
+  limité par le navigateur.
+
+## 9. APK Android hors magasin
+
+- Workflow GitHub Actions `.github/workflows/android-apk.yml` → artefact
+  `radio-iqra-bf-debug-apk` (APK debug installable, à récupérer dans l'onglet Actions).
+- Installation manuelle : autoriser « Installer des applications inconnues » pour le navigateur ou
+  le gestionnaire de fichiers, puis si Play Protect avertit, choisir « Installer quand même ».
+- Un APK debug n'est pas un livrable grand public : identifiant définitif, signature de release et
+  tests sur appareil restent nécessaires (B-09/B-12).
+- iPhone : impossible par APK ; utiliser la PWA ou passer par l'App Store.

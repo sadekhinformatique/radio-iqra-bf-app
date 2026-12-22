@@ -26,6 +26,9 @@ coverage/
 google-services.json
 GoogleService-Info.plist
 
+# TypeScript / typegen Expo (généré, supprimé par Expo quand les routes typées sont désactivées)
+expo-env.d.ts
+
 # Divers
 *.log
 npm-debug.log*

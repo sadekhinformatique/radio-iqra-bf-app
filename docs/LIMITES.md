@@ -53,6 +53,18 @@ Fournis par la radio ou ses ayants droit :
 - Aucun compte, aucune synchronisation entre appareils : favoris et téléchargements restent locaux.
 - Mises à jour OTA désactivées (`updates.enabled: false`) tant que le projet EAS et l'URL de mise à jour ne sont pas configurés (B-09). Le rechargement RTL utilise l'API native `reloadAppAsync` d'Expo modules, indépendante d'expo-updates.
 
+## PWA et APK hors magasin
+
+- La PWA installable (Android/iPhone) dépend du navigateur : pas d'alertes de prière locales
+  planifiées, pas de téléchargement d'émissions hors ligne, boussole variable, lecture en
+  arrière-plan limitée par iOS/Safari.
+- Un APK distribué hors Play Store peut déclencher l'avertissement Google Play Protect : il faut
+  expliquer à l'utilisateur comment autoriser l'installation. Un identifiant de package définitif
+  et une signature de release sont requis avant toute distribution large.
+- L'iPhone n'installe pas d'APK : la PWA (ou l'App Store avec un compte Apple) est la seule option.
+- Le workflow GitHub Actions fournit un APK **debug** signé avec la clé de debug : bon pour tester,
+  pas pour une distribution durable.
+
 ## Environnement de développement
 
 - Le dépôt GitHub `sadekhinformatique/radio-iqra-bf-app` est créé en mode **privé** ; sa visibilité

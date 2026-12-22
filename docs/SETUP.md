@@ -37,6 +37,27 @@ Un build de développement EAS peut aussi être produit (compte EAS requis, voir
 npx eas build --profile development --platform android
 ```
 
+## PWA (web)
+
+```bash
+npm run build:web
+```
+
+La commande exporte le site web dans `dist/` puis `scripts/finalize-pwa.js` injecte le manifeste,
+les métadonnées iOS et l'enregistrement du service worker, copie `index.html` en `404.html` et
+ajoute `.nojekyll`. Le site est hébergé sur GitHub Pages :
+`https://sadekhinformatique.github.io/radio-iqra-bf-pwa/`.
+
+Pour tester localement, servir le dossier parent avec le sous-dossier `radio-iqra-bf-pwa`
+(`experiments.baseUrl` vaut `/radio-iqra-bf-pwa`) et ouvrir
+`http://localhost:8090/radio-iqra-bf-pwa/`.
+
+## APK Android
+
+Le workflow `.github/workflows/android-apk.yml` compile un APK debug sur GitHub Actions
+(Java et SDK Android fournis par le runner) et publie l'artefact
+`radio-iqra-bf-debug-apk`. Il s'exécute à la demande depuis l'onglet Actions du dépôt.
+
 ## Contrôles qualité
 
 ```bash

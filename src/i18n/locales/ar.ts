@@ -224,6 +224,7 @@ export const ar: DictionaryShape<typeof fr> = {
     shareA11y: 'مشاركة هذا البرنامج',
     downloadProgressA11y: 'تقدّم التحميل',
     sizeValue: '{size}',
+    downloadWebUnavailable: 'التحميل دون اتصال متاح في التطبيق المحمول وليس على الويب.',
   },
   search: {
     title: 'البحث',
@@ -385,6 +386,9 @@ export const ar: DictionaryShape<typeof fr> = {
     permissionGranted: 'مسموح بها',
     permissionDeniedStatus: 'مرفوضة',
     permissionUndetermined: 'لم تُطلب بعد',
+    webUnavailableTitle: 'الإشعارات غير متاحة على الويب',
+    webUnavailableMessage:
+      'تنبيهات الصلاة المجدولة تتطلب التطبيق المحمول. على الويب تبقى المواقيت متاحة في تبويب الصلاة.',
   },
   qibla: {
     title: 'القبلة',

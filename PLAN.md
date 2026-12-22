@@ -81,7 +81,7 @@ La maquette interactive contient des textes et états de démonstration (faux ho
 | Ressource | Observation réelle |
 |---|---|
 | `GET /api/nowplaying/524` | `200`, JSON, cache `max-age=15`, `Access-Control-Allow-Origin: *`. `station.id=524`, `name="RADIO IQRA BF"`, `shortcode="radio_iqra_bf"`, `frontend=icecast`, `backend=liquidsoap`, `timezone=UTC`. `live.is_live=true`, `is_online=true`. |
-| `GET /api/ondemand/524` | `200`, JSON, **10 éléments**, chacun avec exactement `track_id`, `download_url`, `media`. `download_url` relatif. Pas de durée/date/écoutes. |
+| `GET /api/station/524/ondemand` (ancien `/api/ondemand/524`, 405 depuis le 22/12/2026) | `200`, JSON, **10 éléments**, chacun avec exactement `track_id`, `download_url`, `media`. `download_url` relatif. Pas de durée/date/écoutes. |
 | Téléchargement on-demand | `HEAD` : `200`, `audio/mpeg`, `Content-Length: 25019151` (≈ 25 Mo), `Accept-Ranges: bytes`, `Content-Disposition` avec nom de fichier. Plage `0-4095` : `206`, début ID3. |
 | Art on-demand | `302` vers `/static/uploads/radio_iqra_bf/album_art.1774272029.png` puis `200`, `image/png`, 1 011 512 octets. Image générique partagée. |
 | Flux direct MP3 | `https://a10.asurahosting.com:8170/radio.mp3` : `206`, Icecast, `audio/mpeg`, 192 kbps, 44,1 kHz, stéréo, `icy-name: RADIO IQRA BF`. |

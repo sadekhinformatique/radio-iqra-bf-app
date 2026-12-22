@@ -41,7 +41,19 @@
       "package": "com.anonymous.radioiqrabf"
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "RADIO IQRA BF",
+      "shortName": "IQRA BF",
+      "lang": "fr",
+      "themeColor": "#073D32",
+      "backgroundColor": "#F5F4EF",
+      "description": "La Voix du saint Coran : direct, émissions, horaires de prière et Qibla.",
+      "display": "standalone",
+      "orientation": "portrait",
+      "startUrl": "./",
+      "scope": "./"
     },
     "plugins": [
       "expo-router",
@@ -104,10 +116,11 @@
     "updates": {
       "enabled": false
     },
+    "experiments": {
+      "baseUrl": "/radio-iqra-bf-pwa"
+    },
     "extra": {
-      "eas": {
-        "projectId": null
-      }
+      "eas": {}
     }
   }
 }

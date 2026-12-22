@@ -62,5 +62,6 @@ export function nowPlayingEndpoint(station: StationConfig): string {
 }
 
 export function onDemandEndpoint(station: StationConfig): string {
-  return `${station.apiBaseUrl}/api/ondemand/${station.apiStationId}`;
+  // Chemin public actuel de l'API AzuraCast (l'ancien /api/ondemand/524 répond 405 depuis le 22/12/2026).
+  return `${station.apiBaseUrl}/api/station/${station.apiStationId}/ondemand`;
 }

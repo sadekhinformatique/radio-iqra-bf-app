@@ -46,6 +46,15 @@ npx expo-doctor
 
 Détail complet : [`docs/SETUP.md`](docs/SETUP.md).
 
+### Version web / PWA
+
+```bash
+npm run build:web   # export web + manifeste + service worker dans dist/
+```
+
+PWA en ligne : **https://sadekhinformatique.github.io/radio-iqra-bf-pwa/** (installable depuis
+Chrome/Android et Safari/iOS). Limites du web : [`docs/LIMITES.md`](docs/LIMITES.md).
+
 ## Structure
 
 ```text

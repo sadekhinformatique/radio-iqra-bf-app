@@ -152,7 +152,15 @@ export default function PrayerAlertsScreen() {
         {t('alerts.intro')}
       </AppText>
 
-      {preferences.city === null ? (
+      {Platform.OS === 'web' ? (
+        <StateView
+          kind="info"
+          icon="notifications_off"
+          title={t('alerts.webUnavailableTitle')}
+          message={t('alerts.webUnavailableMessage')}
+          testID="alerts-web-unavailable"
+        />
+      ) : preferences.city === null ? (
         <StateView
           kind="info"
           icon="notifications"

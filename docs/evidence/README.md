@@ -8,6 +8,11 @@ Captures réalisées le **22/12/2026** (horodatage serveur UTC dans les en-tête
 |---|---|---|---|
 | 1 | `GET https://a10.asurahosting.com/api/nowplaying/524` | `200 OK`, `application/json`, `Cache-Control: public, max-age=15`, `Access-Control-Allow-Origin: *` | `nowplaying-524.json` (5 276 octets), `nowplaying-524.headers.txt` |
 | 2 | `GET https://a10.asurahosting.com/api/ondemand/524` | `200 OK`, `application/json`, `Access-Control-Allow-Origin: *`, 10 éléments | `ondemand-524.json` (4 682 octets), `ondemand-524.headers.txt` |
+
+> **Dérive API constatée le 22/12/2026** : `/api/ondemand/524` répond désormais `405 Method Not Allowed`.
+> Le chemin public actuel est `/api/station/524/ondemand` (`200`, `application/json`,
+> `Access-Control-Allow-Origin: *`, même schéma de 10 éléments). L'application utilise ce chemin ;
+> les captures ci-dessus restent valides pour valider le schéma des données.
 | 3 | `HEAD https://a10.asurahosting.com/api/station/524/ondemand/download/022f0a07296996e1e68318f7` | `200 OK`, `Content-Type: audio/mpeg`, `Content-Length: 25019151`, `Accept-Ranges: bytes`, `Content-Disposition` | `ondemand-download.headers.txt` |
 | 4 | `GET` même URL avec `Range: bytes=0-4095` | `206 Partial Content`, `Content-Range: bytes 0-4095/25019151` (début ID3 `49 44 33`) | `ondemand-download-range.headers.txt`, `ondemand-range.bin` |
 | 5 | `HEAD https://a10.asurahosting.com/api/station/radio_iqra_bf/art/022f0a07296996e1e68318f7` | `302` vers `/static/uploads/radio_iqra_bf/album_art.1774272029.png` | `ondemand-art.headers.txt` |

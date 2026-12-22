@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Share, View } from 'react-native';
+import { Platform, Share, View } from 'react-native';
 
 import { useCatalog } from '@/api/CatalogProvider';
 import { displayTitle } from '@/api/contracts';
@@ -21,6 +21,7 @@ import {
   Screen,
   StateView,
 } from '@/ui';
+import { confirmAction } from '@/utils/confirm';
 import { formatBytes } from '@/utils/format';
 
 type DownloadErrorKind = 'download' | 'storage' | null;
@@ -117,20 +118,16 @@ export default function EmissionDetailScreen() {
   };
 
   const confirmDelete = (): void => {
-    Alert.alert(
-      t('detail.deleteConfirmTitle'),
-      t('detail.deleteConfirmMessage', { title }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('detail.deleteConfirmOk'),
-          style: 'destructive',
-          onPress: () => {
-            void downloads.remove(trackId);
-          },
-        },
-      ],
-    );
+    confirmAction({
+      title: t('detail.deleteConfirmTitle'),
+      message: t('detail.deleteConfirmMessage', { title }),
+      confirmLabel: t('detail.deleteConfirmOk'),
+      cancelLabel: t('common.cancel'),
+      destructive: true,
+      onConfirm: () => {
+        void downloads.remove(trackId);
+      },
+    });
   };
 
   const handleShare = async (): Promise<void> => {
@@ -256,79 +253,85 @@ export default function EmissionDetailScreen() {
         </AppText>
       </View>
 
-      <View style={{ gap: spacing.sm }}>
-        {activeDownload ? (
-          <>
-            <View
-              style={{
-                height: 6,
-                borderRadius: radius.full,
-                backgroundColor: colors.surfaceContainerHigh,
-                overflow: 'hidden',
-              }}
-              accessibilityRole="progressbar"
-              accessibilityLabel={t('detail.downloadProgressA11y')}
-              accessibilityValue={
-                activeDownload.progress === null
-                  ? undefined
-                  : { min: 0, max: 100, now: Math.round(activeDownload.progress * 100) }
-              }
-            >
+      {Platform.OS === 'web' ? (
+        <AppText variant="bodySm" color={colors.onSurfaceVariant}>
+          {t('detail.downloadWebUnavailable')}
+        </AppText>
+      ) : (
+        <View style={{ gap: spacing.sm }}>
+          {activeDownload ? (
+            <>
               <View
                 style={{
-                  width: `${Math.round((activeDownload.progress ?? 0) * 100)}%`,
-                  height: '100%',
-                  backgroundColor: colors.secondary,
+                  height: 6,
+                  borderRadius: radius.full,
+                  backgroundColor: colors.surfaceContainerHigh,
+                  overflow: 'hidden',
                 }}
+                accessibilityRole="progressbar"
+                accessibilityLabel={t('detail.downloadProgressA11y')}
+                accessibilityValue={
+                  activeDownload.progress === null
+                    ? undefined
+                    : { min: 0, max: 100, now: Math.round(activeDownload.progress * 100) }
+                }
+              >
+                <View
+                  style={{
+                    width: `${Math.round((activeDownload.progress ?? 0) * 100)}%`,
+                    height: '100%',
+                    backgroundColor: colors.secondary,
+                  }}
+                />
+              </View>
+              <AppText variant="bodySm" color={colors.onSurfaceVariant}>
+                {downloadLabel}
+              </AppText>
+              <Button
+                label={t('detail.cancelDownload')}
+                onPress={downloads.cancel}
+                variant="outline"
+                icon="close"
+                testID="detail-cancel-download"
               />
-            </View>
-            <AppText variant="bodySm" color={colors.onSurfaceVariant}>
-              {downloadLabel}
-            </AppText>
+            </>
+          ) : local ? (
             <Button
-              label={t('detail.cancelDownload')}
-              onPress={downloads.cancel}
+              label={t('detail.deleteDownload')}
+              onPress={confirmDelete}
               variant="outline"
-              icon="close"
-              testID="detail-cancel-download"
+              icon="delete_outline"
+              testID="detail-delete-download"
             />
-          </>
-        ) : local ? (
-          <Button
-            label={t('detail.deleteDownload')}
-            onPress={confirmDelete}
-            variant="outline"
-            icon="delete_outline"
-            testID="detail-delete-download"
-          />
-        ) : (
-          <Button
-            label={downloadLabel}
-            onPress={() => {
-              void handleDownload();
-            }}
-            variant="secondary"
-            icon="download"
-            disabled={isOffline || otherDownloadActive}
-            loading={otherDownloadActive}
-            testID="detail-download"
-          />
-        )}
-        {downloadError === 'download' ? (
-          <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
-            {t('detail.downloadError')}
-          </AppText>
-        ) : downloadError === 'storage' ? (
-          <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
-            {t('detail.storageError')}
-          </AppText>
-        ) : null}
-        {downloads.lastError === 'storage' ? (
-          <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
-            {t('library.storageError')}
-          </AppText>
-        ) : null}
-      </View>
+          ) : (
+            <Button
+              label={downloadLabel}
+              onPress={() => {
+                void handleDownload();
+              }}
+              variant="secondary"
+              icon="download"
+              disabled={isOffline || otherDownloadActive}
+              loading={otherDownloadActive}
+              testID="detail-download"
+            />
+          )}
+          {downloadError === 'download' ? (
+            <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
+              {t('detail.downloadError')}
+            </AppText>
+          ) : downloadError === 'storage' ? (
+            <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
+              {t('detail.storageError')}
+            </AppText>
+          ) : null}
+          {downloads.lastError === 'storage' ? (
+            <AppText variant="bodySm" color={colors.error} accessibilityRole="alert">
+              {t('library.storageError')}
+            </AppText>
+          ) : null}
+        </View>
+      )}
     </Screen>
   );
 }

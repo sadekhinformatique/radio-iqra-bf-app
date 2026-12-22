@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { useCatalog } from '@/api/CatalogProvider';
 import { displayTitle } from '@/api/contracts';
@@ -21,6 +21,7 @@ import {
   SegmentedControl,
   StateView,
 } from '@/ui';
+import { confirmAction } from '@/utils/confirm';
 import { formatBytes } from '@/utils/format';
 
 type LibraryTab = 'favorites' | 'offline';
@@ -80,20 +81,16 @@ export default function LibraryScreen() {
   };
 
   const confirmDelete = (trackId: string, title: string): void => {
-    Alert.alert(
-      t('library.deleteConfirmTitle'),
-      t('library.deleteConfirmMessage', { title }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('common.delete'),
-          style: 'destructive',
-          onPress: () => {
-            void downloads.remove(trackId);
-          },
-        },
-      ],
-    );
+    confirmAction({
+      title: t('library.deleteConfirmTitle'),
+      message: t('library.deleteConfirmMessage', { title }),
+      confirmLabel: t('common.delete'),
+      cancelLabel: t('common.cancel'),
+      destructive: true,
+      onConfirm: () => {
+        void downloads.remove(trackId);
+      },
+    });
   };
 
   const favoritesUnavailable =
@@ -182,6 +179,11 @@ export default function LibraryScreen() {
             {t('library.offlineCount', { count: offlineEntries.length })} ·{' '}
             {t('library.spaceUsed', { size: formatBytes(downloads.totalSize) })}
           </AppText>
+          {Platform.OS === 'web' ? (
+            <AppText variant="bodySm" color={colors.onSurfaceVariant}>
+              {t('detail.downloadWebUnavailable')}
+            </AppText>
+          ) : null}
           {offlineEntries.length === 0 ? (
             <StateView
               kind="empty"

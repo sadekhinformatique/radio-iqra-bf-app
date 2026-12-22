@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useCatalog } from '@/api/CatalogProvider';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -24,6 +24,7 @@ import {
   type IconName,
   type SegmentOption,
 } from '@/ui';
+import { confirmAction } from '@/utils/confirm';
 import { formatBytes, formatDateTime } from '@/utils/format';
 
 const APP_VERSION = Constants.expoConfig?.version ?? '0.1.0';
@@ -102,16 +103,16 @@ export default function SettingsScreen() {
     onConfirm: () => Promise<void>,
     destructive = false,
   ): void => {
-    Alert.alert(t(titleKey), t(messageKey), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('settings.confirmOk'),
-        style: destructive ? 'destructive' : 'default',
-        onPress: () => {
-          void onConfirm();
-        },
+    confirmAction({
+      title: t(titleKey),
+      message: t(messageKey),
+      confirmLabel: t('settings.confirmOk'),
+      cancelLabel: t('common.cancel'),
+      destructive,
+      onConfirm: () => {
+        void onConfirm();
       },
-    ]);
+    });
   };
 
   const changeTheme = async (next: ThemePreference): Promise<void> => {

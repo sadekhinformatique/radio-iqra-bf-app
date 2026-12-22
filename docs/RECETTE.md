@@ -65,14 +65,16 @@ uniformément **NON TESTÉE** : aucun téléphone ni émulateur dans l'environne
 | Vide | états vides réels (catalogue, contact, confidentialité…) | NON TESTÉ |
 | Erreur | états d'erreur + réessayer | NON TESTÉ |
 | Hors ligne | cache catalogue, écoute locale, messages honnêtes | NON TESTÉ |
+| PWA (web) | export Metro web, manifeste, service worker, catalogue réel chargé dans le navigateur interne | Installation et rendu sur téléphone NON TESTÉS |
+| APK Android | workflow GitHub Actions préparé | Build et installation NON TESTÉS |
 
 ## 4. Contrôles exécutés
 
 ```text
 npm run typecheck   → 0 erreur
 npm run lint        → 0 erreur
-npm test            → 25 suites, 207 tests passed
-npx jest --coverage → lignes 79,05 % · instructions 76,46 % · branches 67,44 % · fonctions 72,23 %
+npm test            → 26 suites, 209 tests passed
+npm run build:web   → export PWA dans dist/ (manifeste, service worker, 404.html, .nojekyll)
 npx expo-doctor     → 20/20 checks passed
 npx expo export --platform android → bundle Metro construit
 ```
@@ -94,5 +96,6 @@ npx expo export --platform android → bundle Metro construit
   **Bloqué** B-03/B-04/B-05/B-06/B-07/B-08.
 - Toute la recette sur appareil (audio, notifications, capteurs, RTL natif, téléchargements,
   partage, 30 minutes en arrière-plan, mode avion, permissions) : **NON TESTÉ** B-12/B-14.
-- Dépôt GitHub distant publié : `https://github.com/sadekhinformatique/radio-iqra-bf-app`
-  (privé ; voir `docs/PUBLICATION.md` § 7).
+- Dépôts GitHub publiés : source `https://github.com/sadekhinformatique/radio-iqra-bf-app`
+  (privé) et PWA `https://github.com/sadekhinformatique/radio-iqra-bf-pwa` (public, GitHub Pages).
+- APK Android : build cloud à exécuter, installation Play Protect à documenter sur téléphone.

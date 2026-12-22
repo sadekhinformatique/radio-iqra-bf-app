@@ -225,6 +225,8 @@ export const fr = {
     shareA11y: 'Partager cette émission',
     downloadProgressA11y: 'Progression du téléchargement',
     sizeValue: '{size}',
+    downloadWebUnavailable:
+      'Le téléchargement hors ligne est disponible dans l’application mobile, pas sur le web.',
   },
   search: {
     title: 'Recherche',
@@ -388,6 +390,9 @@ export const fr = {
     permissionGranted: 'autorisées',
     permissionDeniedStatus: 'refusées',
     permissionUndetermined: 'non demandées',
+    webUnavailableTitle: 'Notifications indisponibles sur le web',
+    webUnavailableMessage:
+      'Les alertes de prière planifiées nécessitent l’application mobile. Sur le web, les horaires restent consultables dans l’onglet Prière.',
   },
   qibla: {
     title: 'Qibla',

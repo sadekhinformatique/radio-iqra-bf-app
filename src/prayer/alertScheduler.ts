@@ -34,6 +34,7 @@ export interface SchedulePrayerAlertsResult {
 
 /** Vrai si l'app peut réellement afficher des notifications (permission accordée). */
 export async function canScheduleAlerts(): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
   try {
     const permission = await Notifications.getPermissionsAsync();
     return permission.granted;

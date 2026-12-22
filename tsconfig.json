@@ -7,9 +7,13 @@
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
@@ -19,9 +23,11 @@
     "src/**/*.tsx",
     "config/**/*.ts",
     "__tests__/**/*.ts",
-    "__tests__/**/*.tsx",
-    "expo-env.d.ts",
-    ".expo/types/**/*.ts"
+    "__tests__/**/*.tsx"
   ],
-  "exclude": ["node_modules", "dist", "coverage"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "coverage"
+  ]
 }

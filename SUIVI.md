@@ -324,3 +324,19 @@ npx expo export --platform android → bundle Metro construit (export_exit=0)
 ### Prochaine étape
 
 Exécuter la recette sur appareils réels et les builds EAS dès que les comptes (B-09), l'environnement de test (B-12) et les contenus officiels sont fournis. Le code est publié sur `https://github.com/sadekhinformatique/radio-iqra-bf-app` (dépôt privé, branche `master`).
+
+### Correctif dev Android / Expo Go (22/12/2026)
+
+- **Cause du `Failed to download remote update`** : `extra.eas.projectId: null` dans `app.json` était sérialisé en `{}` par `@expo/config`. Le serveur de développement croyait alors qu'un projet EAS était configuré et plantait (`path argument must be of type string`) dans la signature du manifeste Expo Go.
+- **Correctif** : `projectId` retiré de `app.json` (`extra.eas: {}`), mises à jour OTA désactivées tant que EAS n'est pas configuré, `expo-env.d.ts` ajouté au `.gitignore` (fichier de typegen supprimé par Expo quand les routes typées sont désactivées).
+- **Vérifié** : après correctif, le manifeste Expo Go est servi (`run:codesigning:eas_not_configured`) et le bundle Android a été chargé dans Expo Go sur le téléphone (logs `Android Bundled` + avertissements `expo-notifications` d'Expo Go).
+- **Non testé** : captures visuelles et parcours complet sur le téléphone (connexion adb instable) ; l'application autonome installée `com.aistudio.radioiqrabf.kxmpzq` est un build externe sans lien avec ce projet et ne doit pas être utilisée avec ce serveur de développement.
+
+### PWA, APK et dérive API (22/12/2026)
+
+- **Dérive API corrigée** : `/api/ondemand/524` répond désormais `405` ; le chemin public actuel est `/api/station/524/ondemand` (`200`, CORS `*`, même schéma de 10 éléments). `onDemandEndpoint` et le test de configuration sont mis à jour ; la note d'historique est dans `docs/evidence/README.md`.
+- **PWA** : `web` configuré (manifeste, thème, affichage standalone), `public/manifest.webmanifest`, service worker `public/sw.js` (coquille hors ligne, jamais les flux audio), icônes 192/512/maskable/apple générées par `scripts/build-pwa-icons.py`, finalisation par `scripts/finalize-pwa.js` (`404.html`, `.nojekyll`), script `npm run build:web`.
+- **Compatibilité web** : confirmations via `confirmAction` (Alert est un no-op sur react-native-web), téléchargement masqué avec message honnête, alertes de prière remplacées par un état explicatif, planification automatique ignorée sur le web.
+- **Déploiement** : dépôt public `radio-iqra-bf-pwa` + GitHub Pages → `https://sadekhinformatique.github.io/radio-iqra-bf-pwa/`. Chargée dans le navigateur interne : catalogue réel de 10 émissions affiché.
+- **APK** : workflow GitHub Actions `.github/workflows/android-apk.yml` (prebuild + `assembleDebug`, artefact `radio-iqra-bf-debug-apk`) ; build cloud à exécuter.
+- **Non testé** : installation de la PWA sur le téléphone (Android/iOS), exécution du workflow APK, installation de l'APK et parcours de recette sur appareil.
