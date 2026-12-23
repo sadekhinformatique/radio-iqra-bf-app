@@ -217,9 +217,14 @@ export default function LearningLibraryScreen() {
                   <AppText variant="titleMd" color={colors.onSurface} numberOfLines={1}>
                     {surah.nameFr}
                   </AppText>
-                  <AppText variant="bodySm" color={colors.onSurfaceVariant} numberOfLines={1}>
-                    {t('learning.verses', { count: surah.verseCount })} · {surah.nameAr}
-                  </AppText>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                    <AppText variant="bodySm" color={colors.onSurfaceVariant} numberOfLines={1}>
+                      {t('learning.verses', { count: surah.verseCount })}
+                    </AppText>
+                    <AppText variant="arabicLabel" color={colors.onSurfaceVariant} numberOfLines={1}>
+                      {surah.nameAr}
+                    </AppText>
+                  </View>
                 </View>
                 {complete ? (
                   <Icon name="check_circle" size={22} color={colors.secondary} />

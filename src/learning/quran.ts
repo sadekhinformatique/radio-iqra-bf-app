@@ -35,7 +35,19 @@ if (!Array.isArray(data.surahs) || data.surahs.length !== 114) {
   throw new Error('Données coraniques invalides : 114 sourates attendues.');
 }
 
-export const SURAHS: QuranSurah[] = data.surahs;
+function titleCase(value: string): string {
+  return value
+    .toLocaleLowerCase('fr-FR')
+    .replace(/(^|[\s\-–/])(\p{L})/gu, (_match, separator: string, letter: string) => {
+      return `${separator}${letter.toLocaleUpperCase('fr-FR')}`;
+    });
+}
+
+export const SURAHS: QuranSurah[] = data.surahs.map((surah) => ({
+  ...surah,
+  nameFr: titleCase(surah.nameFr),
+  subtitleFr: titleCase(surah.subtitleFr),
+}));
 export const TOTAL_VERSES: number = data.totalVerses;
 
 export function getSurah(number: number): QuranSurah | undefined {
