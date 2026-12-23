@@ -10,6 +10,8 @@ Générées par `scripts/build-learning-data.py` à partir des fichiers fournis 
   - Français : `coran-en-francais-Français.pdf`, numéros de verset en fin de texte.
   - Métadonnées : noms arabe/français, sous-titre, nombre de versets, Bismillah.
 - `audio-manifest.json` : convention des clés audio (aucun audio embarqué).
+- `audio-index.json` : index des médias importés dans AzuraCast (station 524, dossier
+  `LE CORAN-optimise`), au format `clé → [unique_id, file_id]`. Généré depuis l'API, sans secret.
 
 ## Convention audio
 
