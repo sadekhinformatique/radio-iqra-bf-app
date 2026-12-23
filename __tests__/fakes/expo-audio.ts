@@ -12,6 +12,8 @@ export interface FakeAudioStatus {
   isLoaded: boolean;
   error: string | null;
   didJustFinish: boolean;
+  currentTime: number;
+  duration: number;
 }
 
 const INITIAL_STATUS: FakeAudioStatus = {
@@ -20,6 +22,8 @@ const INITIAL_STATUS: FakeAudioStatus = {
   isLoaded: false,
   error: null,
   didJustFinish: false,
+  currentTime: 0,
+  duration: 0,
 };
 
 let status: FakeAudioStatus = { ...INITIAL_STATUS };
@@ -33,6 +37,7 @@ export const fakePlayer = {
   replace: jest.fn(),
   remove: jest.fn(),
   seekTo: jest.fn(async () => {}),
+  setPlaybackRate: jest.fn(),
   setActiveForLockScreen: jest.fn(),
   updateLockScreenMetadata: jest.fn(),
   clearLockScreenControls: jest.fn(),
@@ -55,6 +60,7 @@ export function resetFakeAudio(): void {
   fakePlayer.replace.mockClear();
   fakePlayer.remove.mockClear();
   fakePlayer.seekTo.mockClear();
+  fakePlayer.setPlaybackRate.mockClear();
   fakePlayer.setActiveForLockScreen.mockClear();
   fakePlayer.updateLockScreenMetadata.mockClear();
   fakePlayer.clearLockScreenControls.mockClear();

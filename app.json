@@ -89,8 +89,8 @@
         {
           "enableBackgroundPlayback": true,
           "enableBackgroundRecording": false,
-          "recordAudioAndroid": false,
-          "microphonePermission": false
+          "recordAudioAndroid": true,
+          "microphonePermission": "RADIO IQRA BF utilise le microphone uniquement pour enregistrer et comparer votre récitation. L'enregistrement reste sur votre appareil."
         }
       ],
       [

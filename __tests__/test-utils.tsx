@@ -7,6 +7,7 @@ import { CatalogProvider } from '@/api/CatalogProvider';
 import { StationProvider } from '@/api/StationProvider';
 import { AudioProvider } from '@/audio/AudioProvider';
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { LearningProvider } from '@/learning/LearningProvider';
 import { DownloadsProvider } from '@/library/DownloadsProvider';
 import { FavoritesProvider } from '@/library/FavoritesProvider';
 import { PrayerProvider } from '@/prayer/PrayerProvider';
@@ -45,7 +46,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <CatalogProvider>
                   <FavoritesProvider>
                     <DownloadsProvider>
-                      <PrayerProvider>{children}</PrayerProvider>
+                      <PrayerProvider>
+                        <LearningProvider>{children}</LearningProvider>
+                      </PrayerProvider>
                     </DownloadsProvider>
                   </FavoritesProvider>
                 </CatalogProvider>

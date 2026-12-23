@@ -43,6 +43,14 @@ export interface AudioContextValue {
   isPlaying: boolean;
   volume: number;
   setVolume: (volume: number) => void;
+  /** Position de lecture en secondes (0 pour un direct sans durée). */
+  position: number;
+  /** Durée du média en secondes, 0 si inconnue (direct). */
+  duration: number;
+  /** Vitesse de lecture appliquée (0,5 à 2). */
+  rate: number;
+  setRate: (rate: number) => void;
+  seekTo: (seconds: number) => void;
   playLive: () => void;
   playTrack: (track: TrackInfo) => void;
   /** Action du bouton principal selon l'état courant. */
@@ -71,6 +79,7 @@ export function AudioProvider({ children }: PropsWithChildren) {
   const [state, setState] = useState<PlayerState>(initialPlayerState);
   const stateRef = useRef<PlayerState>(initialPlayerState);
   const [volume, setVolumeState] = useState(1);
+  const [rate, setRateState] = useState(1);
   const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notificationRequested = useRef(false);
   const lockActive = useRef(false);
@@ -293,6 +302,26 @@ export function AudioProvider({ children }: PropsWithChildren) {
     [player],
   );
 
+  const setRate = useCallback(
+    (next: number): void => {
+      const clamped = Math.min(2, Math.max(0.5, next));
+      setRateState(clamped);
+      try {
+        player.setPlaybackRate(clamped, 'high');
+      } catch {
+        // Lecteur libéré ou non supporté : la vitesse par défaut reste appliquée.
+      }
+    },
+    [player],
+  );
+
+  const seekTo = useCallback(
+    (seconds: number): void => {
+      void player.seekTo(Math.max(0, seconds)).catch(() => undefined);
+    },
+    [player],
+  );
+
   const lockMetadata = useMemo(() => {
     const song = nowPlaying?.now_playing.song;
     const onAirTitle = song ? displayTitle(song) : '';
@@ -359,6 +388,11 @@ export function AudioProvider({ children }: PropsWithChildren) {
       isPlaying: selectIsPlaying(state),
       volume,
       setVolume,
+      position: status.currentTime ?? 0,
+      duration: status.duration ?? 0,
+      rate,
+      setRate,
+      seekTo,
       playLive,
       playTrack,
       toggle,
@@ -367,7 +401,23 @@ export function AudioProvider({ children }: PropsWithChildren) {
       retry,
       stop,
     }),
-    [state, volume, setVolume, playLive, playTrack, toggle, pause, resume, retry, stop],
+    [
+      state,
+      volume,
+      setVolume,
+      status.currentTime,
+      status.duration,
+      rate,
+      setRate,
+      seekTo,
+      playLive,
+      playTrack,
+      toggle,
+      pause,
+      resume,
+      retry,
+      stop,
+    ],
   );
 
   return <AudioContext.Provider value={value}>{children}</AudioContext.Provider>;

@@ -10,6 +10,7 @@ import { I18nProvider, useI18n } from '@/i18n/I18nProvider';
 import { CatalogProvider } from '@/api/CatalogProvider';
 import { StationProvider } from '@/api/StationProvider';
 import { AudioProvider } from '@/audio/AudioProvider';
+import { LearningProvider } from '@/learning/LearningProvider';
 import { DownloadsProvider } from '@/library/DownloadsProvider';
 import { FavoritesProvider } from '@/library/FavoritesProvider';
 import { PrayerProvider } from '@/prayer/PrayerProvider';
@@ -51,7 +52,9 @@ export default function RootLayout() {
                   <FavoritesProvider>
                     <DownloadsProvider>
                       <PrayerProvider>
-                        <AppShell />
+                        <LearningProvider>
+                          <AppShell />
+                        </LearningProvider>
                       </PrayerProvider>
                     </DownloadsProvider>
                   </FavoritesProvider>

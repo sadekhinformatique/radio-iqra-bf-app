@@ -64,6 +64,21 @@ export default function PlusScreen() {
 
       <View style={{ gap: spacing.sm }}>
         <AppText variant="labelMd" color={colors.secondary}>
+          {t('plus.sectionLearn')}
+        </AppText>
+        <Card padded={false}>
+          <ListItem
+            icon="menu_book"
+            title={t('plus.learn')}
+            description={t('plus.learnDesc')}
+            onPress={() => router.push('/apprendre')}
+            testID="plus-learn"
+          />
+        </Card>
+      </View>
+
+      <View style={{ gap: spacing.sm }}>
+        <AppText variant="labelMd" color={colors.secondary}>
           {t('plus.sectionSettings')}
         </AppText>
         <Card padded={false}>

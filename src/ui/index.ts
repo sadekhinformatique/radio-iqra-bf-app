@@ -12,6 +12,7 @@ export { IconButton, type IconButtonProps } from './IconButton';
 export { ListItem, type ListItemProps } from './ListItem';
 export { MiniPlayer } from './MiniPlayer';
 export { Motif, type MotifProps } from './Motif';
+export { QuranText, type QuranTextProps } from './QuranText';
 export { Screen, type ScreenProps } from './Screen';
 export {
   SegmentedControl,
