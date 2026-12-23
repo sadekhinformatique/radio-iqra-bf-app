@@ -12,7 +12,7 @@ Générées par `scripts/build-learning-data.py` à partir des fichiers fournis 
 - `audio-manifest.json` : convention des clés audio (aucun audio embarqué).
 - `audio-index.json` : index des médias importés dans AzuraCast (station 524, dossier
   `LE CORAN-optimise`), au format `clé → [unique_id, file_id]`. Généré depuis l'API, sans secret.
-  L'application lit l'audio via le proxy du site : `https://radio-iqra-bf-site.fly.dev/audio/{ar|fr|full}/{clé}`
+  L'application lit l'audio via le proxy du site : `https://radio-iqra-bf-site.fly.dev/audio/{ar|fr|full}/{clé}/`
   (la clé API AzuraCast reste côté serveur, seuls les médias indexés sont servis).
 
 ## Convention audio
