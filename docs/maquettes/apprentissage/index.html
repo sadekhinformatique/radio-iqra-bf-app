@@ -1000,6 +1000,230 @@
         font-size: 0.7rem;
       }
 
+      .record-card {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--ligne);
+        border-radius: 18px;
+        background: var(--carte);
+      }
+
+      .record-wave {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 56px;
+      }
+
+      .record-wave span {
+        width: 4px;
+        border-radius: 999px;
+        background: var(--vert);
+        opacity: 0.55;
+      }
+
+      .record-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .record-btn {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(186, 26, 26, 0.12);
+        cursor: pointer;
+      }
+
+      .record-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--direct);
+        animation: pulse 1.6s infinite;
+      }
+
+      .record-row strong {
+        font-size: 1.2rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .record-row small {
+        display: block;
+        color: var(--muet);
+        font-size: 0.72rem;
+      }
+
+      .kids-bar {
+        background: linear-gradient(150deg, #135b49, #073d32);
+      }
+
+      .kids-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(201, 164, 76, 0.2);
+        color: var(--or);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .kids-stars .ic {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .kids-content {
+        display: grid;
+        gap: 12px;
+        align-content: start;
+      }
+
+      .kids-hero {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        padding: 18px;
+        border: 1px solid rgba(201, 164, 76, 0.5);
+        border-radius: 22px;
+        background: linear-gradient(160deg, #fff7e4, #ffefd2);
+        color: #251a00;
+        text-align: center;
+      }
+
+      .kids-hero .ar {
+        margin: 0;
+        color: var(--vert);
+        font-size: 2rem;
+        line-height: 1.6;
+      }
+
+      .kids-hero p {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+
+      .kids-play {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin-top: 4px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--vert);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(7, 61, 50, 0.3);
+        cursor: pointer;
+      }
+
+      .kids-play .ic {
+        width: 28px;
+        height: 28px;
+        fill: currentColor;
+      }
+
+      .kids-path {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 4px;
+      }
+
+      .kids-step {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e6f4ee;
+        color: var(--vert);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .kids-step.done {
+        background: var(--vert);
+        color: #fff;
+      }
+
+      .kids-step.current {
+        background: var(--or);
+        color: #251a00;
+        box-shadow: 0 0 0 5px rgba(201, 164, 76, 0.22);
+      }
+
+      .kids-step.locked {
+        background: #f0f0ec;
+        color: #8a938f;
+      }
+
+      .kids-step .ic {
+        width: 18px;
+        height: 18px;
+      }
+
+      .kids-line {
+        flex: 1;
+        height: 3px;
+        border-radius: 999px;
+        background: #e6f4ee;
+      }
+
+      .kids-line.done {
+        background: var(--vert);
+      }
+
+      .kids-reward {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 16px;
+        background: var(--vert);
+        color: #fff;
+      }
+
+      .kids-reward .big-star {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--or);
+        color: #251a00;
+      }
+
+      .kids-reward .big-star .ic {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .kids-reward strong {
+        display: block;
+      }
+
+      .kids-reward span {
+        color: #cfe2db;
+        font-size: 0.76rem;
+      }
+
       @media (max-width: 420px) {
         body {
           padding: 1rem 0.5rem 3rem;
@@ -1038,6 +1262,10 @@
         <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
         <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1.2-1.5 2.5M12 17h.01" /></symbol>
         <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M7 18a4 4 0 0 1 .8-7.9A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1 2.5 8" /></symbol>
+        <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 4.8 1.2 6.9L12 17.8 5.8 21l1.2-6.9-5-4.8 7-.9z" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></symbol>
       </defs>
     </svg>
 
@@ -1047,7 +1275,7 @@
         <p class="kicker">RADIO IQRA BF · Maquette v1</p>
         <h1>Système d’apprentissage du Coran</h1>
         <p>
-          Parcours proposé sur 5 écrans · textes et audios verset par verset · à valider avant
+          Parcours proposé sur 7 écrans · textes et audios verset par verset · à valider avant
           implantation dans l’application.
         </p>
       </div>
@@ -1413,6 +1641,136 @@
           </div>
         </div>
         <figcaption><strong>05</strong> Quiz · correction immédiate et progression</figcaption>
+      </figure>
+
+      <!-- 06 · Récitation -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Récitation</strong>
+                <span>Al-Fatiha · 1:1</span>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Favori"><svg class="ic"><use href="#i-bookmark" /></svg></button>
+            </div>
+            <div class="content" style="display: grid; gap: 10px; align-content: start;">
+              <div class="verse-card" style="gap: 8px;">
+                <p class="verse-label">Verset à réciter</p>
+                <p class="ar verse-ar" style="font-size: 1.6rem;">
+                  <span class="word">بِسْمِ</span>
+                  <span class="word">اللَّهِ</span>
+                  <span class="word">الرَّحْمَٰنِ</span>
+                  <span class="word">الرَّحِيمِ</span>
+                </p>
+                <p class="verse-fr">Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.</p>
+              </div>
+
+              <div class="audio-panel">
+                <div class="audio-head">
+                  <strong>Écoutez le modèle</strong>
+                  <span class="offline-chip">Hors ligne</span>
+                </div>
+                <div class="audio-buttons">
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Arabe</button>
+                  <button class="audio-btn" type="button"><svg class="ic fill"><use href="#i-play" /></svg> Français</button>
+                </div>
+              </div>
+
+              <div class="record-card">
+                <div class="audio-head">
+                  <strong>Ma récitation</strong>
+                  <span class="offline-chip">Sur l’appareil</span>
+                </div>
+                <div class="record-wave" aria-hidden="true">
+                  <span style="height: 20%"></span><span style="height: 35%"></span><span style="height: 55%"></span><span style="height: 80%"></span><span style="height: 65%"></span><span style="height: 45%"></span><span style="height: 30%"></span><span style="height: 60%"></span><span style="height: 85%"></span><span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 35%"></span><span style="height: 25%"></span><span style="height: 40%"></span><span style="height: 65%"></span><span style="height: 90%"></span><span style="height: 75%"></span><span style="height: 55%"></span><span style="height: 40%"></span><span style="height: 30%"></span><span style="height: 50%"></span><span style="height: 70%"></span><span style="height: 45%"></span><span style="height: 25%"></span>
+                </div>
+                <div class="record-row">
+                  <button class="record-btn" type="button" aria-label="Arrêter l’enregistrement">
+                    <span class="record-dot"></span>
+                  </button>
+                  <div>
+                    <strong>00:12</strong>
+                    <small>Enregistrement en cours…</small>
+                  </div>
+                  <button class="icon-btn small" type="button" aria-label="Supprimer" style="margin-inline-start: auto;"><svg class="ic"><use href="#i-close" /></svg></button>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-ghost" type="button"><svg class="ic"><use href="#i-repeat" /></svg> Recommencer</button>
+                <button class="btn btn-or" type="button"><svg class="ic"><use href="#i-check" /></svg> Garder</button>
+              </div>
+              <p class="small muted" style="margin: 0 2px;">
+                L’enregistrement reste sur l’appareil. Auto-évaluation, aucune note religieuse.
+              </p>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>06</strong> Récitation · enregistrement et comparaison</figcaption>
+      </figure>
+
+      <!-- 07 · Mode enfant -->
+      <figure class="device-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="appbar kids-bar">
+              <button class="icon-btn" type="button" aria-label="Retour"><svg class="ic"><use href="#i-back" /></svg></button>
+              <div class="appbar-title">
+                <strong>Mode enfant</strong>
+                <span>Apprendre en s’amusant</span>
+              </div>
+              <span class="kids-stars"><svg class="ic"><use href="#i-star" /></svg> 7</span>
+            </div>
+            <div class="content kids-content">
+              <div class="kids-hero">
+                <p class="eyebrow" style="margin: 0;">Ma leçon du jour</p>
+                <p class="ar">بِسْمِ اللَّهِ</p>
+                <p>Au nom d’Allah</p>
+                <button class="kids-play" type="button" aria-label="Écouter la leçon"><svg class="ic"><use href="#i-play" /></svg></button>
+              </div>
+
+              <div class="kids-path" aria-hidden="true">
+                <span class="kids-step done"><svg class="ic"><use href="#i-check" /></svg></span>
+                <span class="kids-line done"></span>
+                <span class="kids-step done"><svg class="ic"><use href="#i-check" /></svg></span>
+                <span class="kids-line done"></span>
+                <span class="kids-step current"><svg class="ic"><use href="#i-star" /></svg></span>
+                <span class="kids-line"></span>
+                <span class="kids-step locked"><svg class="ic"><use href="#i-lock" /></svg></span>
+              </div>
+
+              <h2 class="list-title">Mes sourates</h2>
+              <ul class="surah-list">
+                <li class="surah-row">
+                  <span class="surah-num">1</span>
+                  <div><strong>Al-Fatiha</strong><small>7 versets · 3 étoiles</small></div>
+                  <span class="ring done"><svg class="ic"><use href="#i-check" /></svg></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">112</span>
+                  <div><strong>Al-Ikhlas</strong><small>4 versets · 2 étoiles</small></div>
+                  <span class="ring" style="--p: 50"></span>
+                </li>
+                <li class="surah-row">
+                  <span class="surah-num">114</span>
+                  <div><strong>An-Nas</strong><small>6 versets · à découvrir</small></div>
+                  <span class="ring" style="--p: 0"></span>
+                </li>
+              </ul>
+
+              <div class="kids-reward">
+                <span class="big-star" aria-hidden="true"><svg class="ic"><use href="#i-star" /></svg></span>
+                <div>
+                  <strong>Bravo !</strong>
+                  <span>3 étoiles gagnées aujourd’hui</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>07</strong> Mode enfant · simplifié et récompenses</figcaption>
       </figure>
     </main>
   </body>
