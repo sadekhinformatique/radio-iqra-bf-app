@@ -1,0 +1,15 @@
+{
+  "note": "Les clés audio sont dérivées : {surah:3}{verse:3} pour un verset, {surah:3} pour la sourate complète, {surah:3}000 pour la Bismillah.",
+  "sets": {
+    "ar": "verset-par-verset-Alafasy",
+    "fr": "coran-francais-verset-par-verset",
+    "full": "Le-Coran-complet"
+  },
+  "verseCount": 6236,
+  "fullSurahCount": 114,
+  "bismillahCount": 112,
+  "extras": [
+    "bismillah.mp3",
+    "audhubillah.mp3"
+  ]
+}
